@@ -10,6 +10,7 @@ const el=(tag,attrs,...kids)=>{const e=document.createElement(tag);if(attrs)for(
  if(k==='on')for(const ev in v)e.addEventListener(ev,v[ev]);else if(k==='html')e.innerHTML=v;else if(k==='class')e.className=v;else e.setAttribute(k,v===true?'':v)}
  for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e};
 const H=(tag,cls,html)=>el(tag,{class:cls,html});
+const add=(node,...kids)=>node.append(...kids.flat().filter(c=>c!=null&&c!==false));
 const put=(node,...kids)=>node.replaceChildren(...kids.flat().filter(c=>c!=null&&c!==false));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -94,10 +95,10 @@ function send(from,to,kind,done,opt){opt=opt||{};const f=findEdge(from,to);if(!f
  palco.tokens.push({dot,a,b,c,u:0,dur,done,edge:f.x.el,kind:kind||'ok'});}
 function burst(id,st){if(RM||!geo[id])return;const g=geo[id];const c=sv('circle',{class:'burst',cx:g.x,cy:g.y,r:4,stroke:st==='on'?'var(--blue)':st==='mid'?'var(--mid)':'var(--red)'});gT.append(c);setTimeout(()=>c.remove(),650)}
 /* contadores e janelas */
-function paintCtrs(){const box=$('#ctrs');put(box,);for(const c of P0.counters||[]){box.append(el('div',{class:'ctr','data-k':c.key},c.label,el('b',null,fmtCtr(c))))}}
+function paintCtrs(){const box=$('#ctrs');put(box,);for(const c of P0.counters||[]){add(box,el('div',{class:'ctr','data-k':c.key},c.label,el('b',null,fmtCtr(c))))}}
 function fmtCtr(c){return c.get?c.get(P):String(palco.c[c.key]||0)}
 function bumpCtr(k){for(const c of P0.counters||[]){const d=$(`.ctr[data-k="${c.key}"]`);if(!d)continue;const v=fmtCtr(c);const b=d.querySelector('b');if(b.textContent!==v){b.textContent=v;if(c.key===k||c.dep&&c.dep.includes(k)){d.classList.add(c.tone==='fail'?'fail':c.tone==='mid'?'mid':'bump');clearTimeout(d._t);d._t=setTimeout(()=>d.classList.remove('bump','fail','mid'),700)}}}}
-function paintWins(){const box=$('#wins');put(box,);for(const w of P0.windows||[]){const arr=palco.wins[w.key]||[];const e=el('div',{class:'win'},el('em',null,w.label));for(let i=0;i<w.size;i++)e.append(el('i',{class:arr[i]||''}));box.append(e)}}
+function paintWins(){const box=$('#wins');put(box,);for(const w of P0.windows||[]){const arr=palco.wins[w.key]||[];const e=el('div',{class:'win'},el('em',null,w.label));for(let i=0;i<w.size;i++)e.append(el('i',{class:arr[i]||''}));add(box,e)}}
 function paintLegend(){const b=$('#legend');put(b,);for(const [tone,txt] of P0.legend||[]){b.append(el('span',null,el('i',{style:`background:var(--${tone==='ok'?'blue':tone==='fail'?'red':tone==='mid'?'mid':'mute'})`}),txt))}}
 /* laço */
 let last=performance.now();
@@ -168,11 +169,11 @@ function percurso(b){ // casos com passos (persona, demanda…)
    el('div',{class:'row'},el('b',null,p.fase),p.v&&p.v!=='—'?el('span',{class:'chip '+(/ESCREVE|PROPÕE/.test(p.v)?'mid':/GATE|DECIDE/.test(p.v)?'fail':'ok')},p.v):null,p.quem?H('span','muted',p.quem):null),
    H('p',null,p.d),p.payload?codeBlock(p.payload,'auto'):null,p.gate?H('div','gate','<b>Controle:</b> '+p.gate):null)))),
   it.fim?H('div','callout','<b>Fim:</b> '+it.fim):null,it.risco?H('div','callout warn','<b>Risco:</b> '+it.risco):null)}
- box.append(b.titulo?H('h3',null,b.titulo):null,b.intro?H('p','muted',b.intro):null,sel,out);show(0);return box}
+ add(box,b.titulo?H('h3',null,b.titulo):null,b.intro?H('p','muted',b.intro):null,sel,out);show(0);return box}
 function revelar(b){const box=el('div',{class:'stack'},b.titulo?H('h3',null,b.titulo):null,b.intro?H('p','muted',b.intro):null);
  for(const it of b.itens){const ans=el('div',{class:'stack',hidden:true},(it.partes||[]).map(p=>H('div','callout'+(p[2]?' '+p[2]:''),'<b>'+p[0]+'</b> '+p[1])));
   const bt=el('button',{on:{click:()=>{ans.hidden=!ans.hidden;bt.textContent=ans.hidden?'Responder e revelar':'Esconder'}}},'Responder e revelar');
-  box.append(el('details',null,el('summary',{html:it.q}),el('div',{class:'in'},bt,ans)))}return box}
+  add(box,el('details',null,el('summary',{html:it.q}),el('div',{class:'in'},bt,ans)))}return box}
 function classificar(b){const out=el('div',{class:'well'},H('p','muted','Escolha um item.'));
  return el('div',{class:'stack'},b.titulo?H('h3',null,b.titulo):null,b.intro?H('p','muted',b.intro):null,
   el('div',{class:'row'},b.itens.map(it=>el('button',{class:'seg',on:{click:e=>{e.currentTarget.parentNode.querySelectorAll('button').forEach(x=>x.classList.remove('on'));e.currentTarget.classList.add('on');
@@ -185,8 +186,8 @@ function setDock(o){ // o: {tabs:['ans','ctl'], ans:Node|[Nodes], on:'ans'}
  const bodies={ans:el('div',{class:'dbody'},o.ans||[]),ctl:el('div',{class:'dbody'},controls())};
  const tabs=o.tabs||['ans'];let cur=o.on||tabs[0];
  let hid=false;if(tabs.length>1||tabs.includes('ctl')){const tb=el('div',{class:'dtabs'},tabs.length>1?tabs.map(t=>el('button',{class:t===cur?'on':'',on:{click:()=>{cur=t;hid=false;paint()}}},t==='ans'?(o.ansLabel||'Responder'):'Controles')):H('span','kicker','Controles'),
-  el('button',{class:'dmin',on:{click:e=>{hid=!hid;paint()}}},'Esconder'));dock.append(tb)}
- dock.append(bodies.ans,bodies.ctl);if(o.cmds)dock.append(o.cmds);
+  el('button',{class:'dmin',on:{click:e=>{hid=!hid;paint()}}},'Esconder'));add(dock,tb)}
+ add(dock,bodies.ans,bodies.ctl);if(o.cmds)add(dock,o.cmds);
  const paint=()=>{bodies.ans.hidden=hid||cur!=='ans';bodies.ctl.hidden=hid||cur!=='ctl';const m=dock.querySelector('.dmin');if(m)m.textContent=hid?'Mostrar':'Esconder';dock.querySelectorAll('.dtabs button').forEach((b,i)=>b.classList.toggle('on',tabs[i]===cur))};paint();
  dockMode={show:t=>{cur=t;paint()},ans:a=>{put(bodies.ans,...[a].flat().filter(Boolean))}}}
 function controls(){const box=el('div',{class:'stack'});const grid=el('div',{class:'ctl'});const tg=el('div',{class:'tgs'});
@@ -198,7 +199,7 @@ function controls(){const box=el('div',{class:'stack'});const grid=el('div',{cla
   else if(c.type==='toggle'){const b=el('button',{on:{click:()=>{palco.tweak({[c.key]:!palco.cfg[c.key]},{label:c.label})}}});const paint=()=>{const v=!!palco.cfg[c.key];b.className=v?'on':'off';b.textContent=c.label+': '+(v?(c.onTxt||'ligado'):(c.offTxt||'desligado'));b.setAttribute('aria-pressed',v)};
    paint();const f=()=>{if(!b.isConnected){renderCfgListeners.delete(f);return}paint()};renderCfgListeners.add(f);tg.append(b)}}
  const pre=el('div',{class:'tgs'},(P0.presets||[]).map(p=>el('button',{on:{click:()=>palco.reset(Object.assign({},p.cfg),{label:p.label})}},p.label)));
- box.append(grid,H('p','kicker','Liga e desliga'),tg,H('p','kicker','Presets'),pre,el('div',{class:'tgs'},el('button',{on:{click:()=>palco.paused?palco.resume():palco.pause()}},'Pausar / continuar'),el('button',{on:{click:()=>palco.reset(Object.assign({},palco.cfg),{label:'Reiniciado'})}},'Reiniciar palco')));
+ add(box,grid,H('p','kicker','Liga e desliga'),tg,H('p','kicker','Presets'),pre,el('div',{class:'tgs'},el('button',{on:{click:()=>palco.paused?palco.resume():palco.pause()}},'Pausar / continuar'),el('button',{on:{click:()=>palco.reset(Object.assign({},palco.cfg),{label:'Reiniciado'})}},'Reiniciar palco')));
  return box}
 
 /* ---------------- roteamento ---------------- */
@@ -220,9 +221,9 @@ function vContexto(){const sc=T.context;const card=el('div',{class:'panel stack'
    H('h2',null,c.titulo),H('p','lead',c.texto),c.olhe?H('div','callout','<b>Olhe no palco:</b> '+c.olhe):null);
   setDock({ans:el('div',{class:'nav'},el('button',{disabled:i===0,on:{click:()=>show(i-1)}},'Voltar'),
    i<sc.length-1?el('button',{class:'pri',on:{click:()=>show(i+1)}},'Continuar'):el('button',{class:'pri',on:{click:()=>{markDone('contexto');location.hash='passos'}}},'Ir para o passo a passo'))})};
- view.append(card);show(Math.min(sceneI,sc.length-1))}
+ add(view,card);show(Math.min(sceneI,sc.length-1))}
 function vInicio(){const I=T.inicio||{};setDock({ans:el('div',{class:'nav'},el('button',{class:'pri',on:{click:()=>{markDone('inicio');location.hash='contexto'}}},'Começar: ver acontecendo'))});
- view.append(H('p','kicker',T.premissa||''),H('h2',null,I.titulo||T.titulo),I.lead?H('p','lead',I.lead):null,
+ add(view,H('p','kicker',T.premissa||''),H('h2',null,I.titulo||T.titulo),I.lead?H('p','lead',I.lead):null,
   I.pontos?el('div',{class:'cards'},I.pontos.map(p=>el('div',{class:'panel stack',style:'gap:4px'},H('b',null,p[0]),H('p','muted',p[1])))):null,
   el('details',null,el('summary',null,'Como usar este lab (30 min)'),H('div','in','<ol><li><b>Contexto</b>: a história em cenas, com o sistema rodando.</li><li><b>Passos</b>: o mecanismo por etapas, acendendo no diagrama.</li><li><b>Lab</b>: mexa nos controles e derrube partes.</li><li><b>Cenários</b>: aposte antes de ver.</li><li><b>Tutor</b>: perguntas uma por vez e provas práticas.</li><li><b>Progresso</b>: mapa de habilidades e “Salvar estado” para levar ao chat.</li></ol>')),
   ...renderBlocks(T.contextoMais))}
@@ -246,7 +247,7 @@ function vPassos(){palco.reset(T.passosCfg||{},{banner:false});palco.quiet(true)
    trI<trs.length-1?el('button',{class:'pri',on:{click:()=>{trI++;stI=0;paintHead();show()}}},'Próximo fluxo'):
    el('button',{class:'pri',on:{click:()=>{markDone('passos');location.hash='lab'}}},'Ir ao lab'))});
   if(lastAll)markDone('passos')}
- view.append(head,body,after);paintHead();show()}
+ add(view,head,body,after);paintHead();show()}
 
 /* ---------------- 3. LAB LIVRE ---------------- */
 function cfgPre(){const base=String(P0.configText(P0.defaults)).split('\n');const now=String(P0.configText(palco.cfg)).split('\n');
@@ -255,9 +256,9 @@ function vLab(){const read=el('div',{class:'callout'});const fileBox=el('div');l
  const upd=()=>{if(!read.isConnected){onTick.delete(upd);return}read.innerHTML=P0.leitura?P0.leitura(P):'';const t=P0.configText(palco.cfg);if(t!==prev){const old=prev;prev=t;const pre=cfgPre();
    if(old){const ol=old.split('\n');[...pre.children].forEach((s,i)=>{if(s.textContent!==ol[i])s.classList.add('flash')})}put(fileBox,pre)}};
  onTick.add(upd);renderCfgListeners.add(upd);
- view.append(H('h2',null,'Laboratório livre'),H('p','muted',T.labIntro||'Mexa nos controles no rodapé. O arquivo de configuração muda junto; linhas em vermelho diferem do padrão.'),
+ add(view,H('h2',null,'Laboratório livre'),H('p','muted',T.labIntro||'Mexa nos controles no rodapé. O arquivo de configuração muda junto; linhas em vermelho diferem do padrão.'),
   el('div',{class:'panel stack'},H('p','kicker','Leitura do palco agora'),read),el('div',{class:'stack'},H('p','kicker',P0.configNome||'Configuração'),fileBox),el('div',{class:'legend'},(P0.legend||[]).map(([tone,txt])=>el('span',null,el('i',{style:`background:var(--${tone==='ok'?'blue':tone==='fail'?'red':tone==='mid'?'mid':'mute'})`}),txt))));
- if(T.labExtra){const ex=el('div',{class:'panel stack'});view.append(ex);try{T.labExtra(ex,{P,palco,el,H,codeBlock,send:P.send})}catch(e){console.error(e)}}
+ if(T.labExtra){const ex=el('div',{class:'panel stack'});add(view,ex);try{T.labExtra(ex,{P,palco,el,H,codeBlock,send:P.send})}catch(e){console.error(e)}}
  upd();setDock({tabs:['ctl'],on:'ctl'});S.labUses=(S.labUses||0)+1;if(S.labUses>=2)markDone('lab')}
 
 /* ---------------- motor de aposta (cenários e tutor) ---------------- */
@@ -280,13 +281,13 @@ function vCenarios(){const list=el('div',{class:'cards'});const det=el('div',{cl
  function open(i){const c=T.cenarios[i];put(det,el('div',{class:'panel stack'},H('span','kicker','Cenário '+(i+1)+' de '+T.cenarios.length),H('h2',null,c.titulo),H('p','lead',c.situacao),H('p','muted','Preparando o palco: veja o antes virar depois, depois ele congela para você apostar.')));
   det.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
   const b=bet(c,{onAnswer:(ok,idx,res)=>{if(cur!=='cenarios')return;S.scen[i]=ok;save();if(!ok)err(c.skill||'cenário',c.titulo,'apostou: '+c.o[idx].replace(/<[^>]+>/g,''));hist((ok?'Acertou':'Errou')+' o cenário “'+c.titulo+'”',ok?'ok':'fail');
-   det.append(el('div',{class:'panel stack'},el('div',{class:'row'},el('span',{class:'chip '+(ok?'ok':'fail')},ok?'Aposta certa':'Aposta errada'),H('span','muted','Você apostou: '+c.o[idx])),
+   add(det,el('div',{class:'panel stack'},el('div',{class:'row'},el('span',{class:'chip '+(ok?'ok':'fail')},ok?'Aposta certa':'Aposta errada'),H('span','muted','Você apostou: '+c.o[idx])),
     res?H('div','callout','<b>O que aconteceu no palco:</b> '+res):null,H('p',null,c.why),c.erros?el('div',{class:'stack'},H('p','kicker','Erros comuns'),el('ul',null,c.erros.map(e=>el('li',{html:e})))):null));
    paintList();if(T.cenarios.every((_,k)=>S.scen[k]!==undefined))markDone('cenarios');
    setDock({ans:el('div',{class:'nav'},el('button',{on:{click:()=>open(i)}},'Repetir'),i<T.cenarios.length-1?el('button',{class:'pri',on:{click:()=>open(i+1)}},'Próximo cenário'):el('button',{class:'pri',on:{click:()=>location.hash='tutor'}},'Ir ao tutor'))})}});
   setDock({ans:H('p','muted','Preparando o palco…')});
   b.prep().then(()=>{if(cur!=='cenarios')return;setDock({ans:[H('p','kicker','Palco congelado. Sua aposta:'),H('p',null,c.q),b.opts]})})}
- view.append(H('h2',null,'Cenários: aposte e veja'),H('p','muted','O palco é montado e congelado. Você aposta, ele volta a rodar e mostra o resultado.'),det,list,...renderBlocks(T.casos));
+ add(view,H('h2',null,'Cenários: aposte e veja'),H('p','muted','O palco é montado e congelado. Você aposta, ele volta a rodar e mostra o resultado.'),det,list,...renderBlocks(T.casos));
  paintList();setDock({ans:H('p','muted','Escolha um cenário acima.')});leave=()=>{palco.resume()}}
 
 /* ---------------- 5. TUTOR SOCRÁTICO ---------------- */
@@ -309,9 +310,9 @@ const sk=id=>SK.find(s=>s.id===id);
 function addCheck(id,o){S.checks[id].push(o);save()}
 let chat,chipsBox;
 function paintChips(){if(!chipsBox||!chipsBox.isConnected)return;put(chipsBox,...SK.map(s=>el('div',{class:'sk'+(TU.cur===s.id?' cur':'')},el('b',null,s.curto||s.nome),lvl(s.id)+'/5',el('div',{class:'bar8'},el('i',{style:'width:'+lvl(s.id)*20+'%'})))))}
-function say(html,cls){const m=H('div','m t'+(cls?' '+cls:''),html);chat.append(m);m.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'});paintChips();return m}
-function sayPre(txt){const m=el('div',{class:'m t'},codeBlock(txt));chat.append(m);m.scrollIntoView({block:'nearest'})}
-function me(txt){chat.append(H('div','m u',txt))}
+function say(html,cls){const m=H('div','m t'+(cls?' '+cls:''),html);add(chat,m);m.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'});paintChips();return m}
+function sayPre(txt){const m=el('div',{class:'m t'},codeBlock(txt));add(chat,m);m.scrollIntoView({block:'nearest'})}
+function me(txt){add(chat,H('div','m u',txt))}
 function cmdList(){return [['Mostrar progresso',()=>{me('Mostrar progresso');sayPre(ascii())}],['Mais difícil',()=>{TU.diff=Math.min(1,TU.diff+1);me('Mais difícil');say('Certo: menos perguntas estreitas, mais advogado do diabo e prova prática antes.');saveTU()}],
  ['Mais fácil',()=>{TU.diff=Math.max(-1,TU.diff-1);me('Mais fácil');say('Certo: começo pela pergunta mais estreita de cada habilidade.');saveTU()}],
  ['Só me diga',()=>{me('Só me diga');if(pendingQ){const q=pendingQ.q;say('<span class="tag">Resposta</span>'+q.o[q.a]+'<br>'+q.why,'k');pendingQ.told()}else say('Não há pergunta aberta agora.')}],
@@ -327,8 +328,8 @@ function tutorDock(openCtl){put(dock,);dock.className='dock';dockMode=null;
  const bC=el('button',{on:{click:()=>{open=open==='ctl'?null:'ctl';if(open)stageFor(true);paint()}}},'Controles');
  const bM=el('button',{class:'more','aria-label':'Comandos do tutor',on:{click:()=>{open=open==='menu'?null:'menu';paint()}}},'⋯');
  const paint=()=>{ctl.hidden=open!=='ctl';menu.hidden=open!=='menu';bC.classList.toggle('on',open==='ctl');bM.classList.toggle('on',open==='menu');bC.setAttribute('aria-expanded',open==='ctl');bM.setAttribute('aria-expanded',open==='menu')};
- dock.append(el('div',{class:'dtabs tdock'},bC,bM),ctl,menu);paint()}
-function quick(nodes){const qr=el('div',{class:'qr'},nodes);chat.append(qr);qr.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'});return qr}
+ add(dock,el('div',{class:'dtabs tdock'},bC,bM),ctl,menu);paint()}
+function quick(nodes){const qr=el('div',{class:'qr'},nodes);add(chat,qr);qr.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'});return qr}
 let pendingQ=null;
 function askQ(q,{kind,skill,onDone}){ // kind: diag|main|nar|devil|retest|review|final
  const tags={diag:'Diagnóstico',main:'Pergunta',nar:'Mais estreita',devil:'Advogado do diabo',retest:'De outro ângulo',review:'Revisão surpresa',final:'Avaliação final'};
@@ -373,7 +374,7 @@ function finalTask(qok){const f=T.final;task(f.tarefa,null,ok=>{if(ok&&qok){TU.p
  const weak={};S.errors.forEach(e=>weak[e.skill]=(weak[e.skill]||0)+1);const top=Object.entries(weak).sort((a,b)=>b[1]-a[1]).slice(0,3);
  say('<span class="tag">Resumo dos pontos fracos</span>'+(top.length?top.map(([k,n])=>esc((sk(k)||{nome:k}).nome)+': '+n+' erro(s)').join('<br>'):'Nenhum erro registrado.'),'k');sayPre(ascii());saveTU();setTimeout(next,600)})}
 function vTutor(){chipsBox=el('div',{class:'skills'});chat=el('div',{class:'chat'});
- view.append(H('h2',null,'Tutor socrático'),H('p','muted','Uma pergunta por vez. Errou: vem uma pergunta mais estreita. Nível só sobe com duas provas independentes, uma delas sem você ter acabado de ouvir a resposta; nível 4 exige a prova prática no palco.'),chipsBox,chat);
+ add(view,H('h2',null,'Tutor socrático'),H('p','muted','Uma pergunta por vez. Errou: vem uma pergunta mais estreita. Nível só sobe com duas provas independentes, uma delas sem você ter acabado de ouvir a resposta; nível 4 exige a prova prática no palco.'),chipsBox,chat);
  stageFor(false);paintChips();if(TU.phase!=='intro')say('Retomando de onde parou ('+({diag:'diagnóstico',loop:'treino',final:'avaliação final',done:'concluído'}[TU.phase]||TU.phase)+').');
  if(TU.phase==='loop'&&TU.stage==='explain')TU.stage='retest';next();leave=()=>{palco.resume();pendingQ=null;palco.watch=[];resetListeners.clear();stageFor(true);homeLive()}}
 function stateBlock(){const weak=S.errors.slice(0,12).map(e=>'  - ['+((sk(e.skill)||{curto:e.skill}).curto||e.skill)+'] '+e.where+': '+e.detail);
@@ -387,7 +388,7 @@ function saveState(){save();const txt=stateBlock();const m=el('div',{class:'m t 
 
 /* ---------------- 6. PROGRESSO ---------------- */
 function vProgresso(){chat=null;const box=el('div',{class:'stack'});
- box.append(H('h2',null,'Progresso'),el('div',{class:'stack'},SK.map(s=>el('div',{class:'panel stack',style:'gap:4px'},el('div',{class:'row',style:'justify-content:space-between'},el('b',null,s.nome),el('span',{class:'chip '+(lvl(s.id)>=4?'ok':lvl(s.id)>=2?'mid':'fail')},lvl(s.id)+'/5')),
+ add(box,H('h2',null,'Progresso'),el('div',{class:'stack'},SK.map(s=>el('div',{class:'panel stack',style:'gap:4px'},el('div',{class:'row',style:'justify-content:space-between'},el('b',null,s.nome),el('span',{class:'chip '+(lvl(s.id)>=4?'ok':lvl(s.id)>=2?'mid':'fail')},lvl(s.id)+'/5')),
   el('div',{class:'sk',style:'border:0;padding:0;background:none'},el('div',{class:'bar8'},el('i',{style:'width:'+lvl(s.id)*20+'%'}))),
   H('span','muted',(S.taskDone[s.id]?'Prova prática feita':'Prova prática pendente')+' · '+S.checks[s.id].length+' prova(s) registradas')))),
   el('div',{class:'stack'},H('p','kicker','Mapa em ASCII'),codeBlock(ascii())),
@@ -396,7 +397,7 @@ function vProgresso(){chat=null;const box=el('div',{class:'stack'});
    H('p','muted','“Salvar estado” leva esta lista ao chat para gerar ou ajustar cenários do tema.')),
   el('div',{class:'stack'},H('h3',null,'Histórico'),S.hist.length?el('ul',null,S.hist.slice(0,25).map(h=>el('li',null,h.txt,el('span',{class:'muted'},' · '+h.d)))):H('p','muted','Nada ainda.')),
   ...renderBlocks(T.mapa));
- view.append(box);setDock(null);markDone('progresso')}
+ add(view,box);setDock(null);markDone('progresso')}
 
 /* início */
 palco.reset(T.context[0].cfg,{banner:false});requestAnimationFrame(frame);go();
