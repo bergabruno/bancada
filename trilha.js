@@ -5,7 +5,7 @@ window.TRILHA=[
   ['O que é Java: linguagem, JVM, JDK e JRE','java-o-que-e'],
   ['Versões do Java, LTS e distribuições do JDK','java-versoes-jdk'],
   ['Do código ao programa: o que é compilar',''],
-  ['javac na prática: de .java para .class',''],
+  ['javac na prática: de .java para .class','javac-pratica'],
   ['O que é bytecode e por que ele existe',''],
   ['java: como a JVM carrega e executa um programa',''],
   ['Rodar um arquivo sem compilar antes (source launcher)',''],
