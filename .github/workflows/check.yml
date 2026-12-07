@@ -14,4 +14,6 @@ jobs:
         run: |
           set -e
           node --check motor/motor.js
+          node --check nav/nav.js
+          node --check trilha.js
           for f in labs/*/tema.js; do echo "$f"; node --check "$f"; done

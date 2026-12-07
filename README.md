@@ -26,8 +26,11 @@ logo depois de o tutor dar a resposta, e há revisões surpresa. O progresso fic
 
 ## Trilha
 
-389 labs planejados em 19 módulos, mais de um por dia do ano. Siga na ordem: cada lab usa o que veio antes.
+389 labs planejados em 19 módulos, 59 já prontos. Siga na ordem: cada lab usa o que veio antes.
 Uns 30 minutos por dia. A lista completa, com os que estão em breve, fica na [página da trilha](https://bergabruno.github.io/bancada/).
+
+Dentro de um lab, o topo tem **⌂** (volta para a trilha) e **‹ ›** (lab anterior e próximo, na ordem da trilha).
+Na tela Progresso aparece o atalho para o próximo lab.
 
 ### Java do zero: como a ferramenta funciona
 
@@ -107,8 +110,9 @@ Depois do código: modelar o domínio, expor contratos e proteger quem acessa o 
 - [Design de APIs e contratos](https://bergabruno.github.io/bancada/labs/design-apis/)
 - [OAuth2 e JWT](https://bergabruno.github.io/bancada/labs/oauth2-jwt/)
 - [Autorização e multi-tenancy](https://bergabruno.github.io/bancada/labs/autorizacao-multitenancy/)
+- [AppSec e threat modeling](https://bergabruno.github.io/bancada/labs/appsec-threat-modeling/)
 
-_4 pronto(s) · 19 em breve._
+_5 pronto(s) · 18 em breve._
 
 ### Consistência e dados
 
@@ -116,9 +120,12 @@ Usa JPA e APIs: saldo correto, pagamento sem duplicidade e banco saudável.
 
 - [Concorrência, locks e isolation](https://bergabruno.github.io/bancada/labs/concorrencia-locks/)
 - [Idempotência ponta a ponta](https://bergabruno.github.io/bancada/labs/idempotencia/)
+- [Dinheiro, ledger e conciliação](https://bergabruno.github.io/bancada/labs/dinheiro-ledger/)
+- [Performance de banco](https://bergabruno.github.io/bancada/labs/performance-banco/)
 - [Cache na prática](https://bergabruno.github.io/bancada/labs/cache/)
+- [Migrations e CDC](https://bergabruno.github.io/bancada/labs/migrations-cdc/)
 
-_3 pronto(s) · 20 em breve._
+_6 pronto(s) · 17 em breve._
 
 ### Sistemas distribuídos
 
@@ -128,10 +135,11 @@ Quando o fluxo atravessa serviços: falhas parciais, mensagens e consistência.
 - [Kafka na prática](https://bergabruno.github.io/bancada/labs/kafka/)
 - [Mensageria confiável e DLQ](https://bergabruno.github.io/bancada/labs/mensageria-dlq/)
 - [Sagas e outbox](https://bergabruno.github.io/bancada/labs/sagas-outbox/)
+- [Workflows e state machines](https://bergabruno.github.io/bancada/labs/workflows-state-machines/)
 - [CQRS e Event Sourcing](https://bergabruno.github.io/bancada/labs/cqrs-event-sourcing/)
 - [Tempo real: polling, SSE e WebSocket](https://bergabruno.github.io/bancada/labs/tempo-real/)
 
-_6 pronto(s) · 16 em breve._
+_7 pronto(s) · 15 em breve._
 
 ### Dados e streaming
 
@@ -146,9 +154,12 @@ Com o sistema no ar: observar, medir, proteger e publicar com segurança.
 - [Observabilidade](https://bergabruno.github.io/bancada/labs/observabilidade/)
 - [SRE e SLO](https://bergabruno.github.io/bancada/labs/sre-slo/)
 - [Performance engineering](https://bergabruno.github.io/bancada/labs/performance-engineering/)
+- [Rate limiting e proteção de fluxos](https://bergabruno.github.io/bancada/labs/rate-limiting/)
+- [Jobs e batch distribuídos](https://bergabruno.github.io/bancada/labs/jobs-batch/)
 - [CI/CD e deploy seguro](https://bergabruno.github.io/bancada/labs/cicd-deploy/)
+- [Cloud native e Kubernetes](https://bergabruno.github.io/bancada/labs/cloud-native-k8s/)
 
-_4 pronto(s) · 20 em breve._
+_7 pronto(s) · 17 em breve._
 
 ### Arquitetura e design de software
 
@@ -164,10 +175,14 @@ Junta tudo: requisitos, capacidade, consistência, falhas e defesa de decisões.
 - [Coupling, cohesion e service boundaries](https://bergabruno.github.io/bancada/labs/sd-acoplamento/)
 - [Comunicação síncrona e assíncrona](https://bergabruno.github.io/bancada/labs/sd-sync-async/)
 - [Escalabilidade e capacity planning](https://bergabruno.github.io/bancada/labs/sd-escalabilidade/)
+- [Arquitetura de dados e escala de banco](https://bergabruno.github.io/bancada/labs/sd-dados/)
 - [Consistência e dados distribuídos](https://bergabruno.github.io/bancada/labs/sd-consistencia/)
 - [Consenso e coordenação distribuída](https://bergabruno.github.io/bancada/labs/sd-consenso/)
+- [Tolerância a falhas e alta disponibilidade](https://bergabruno.github.io/bancada/labs/sd-tolerancia-falhas/)
+- [Transações distribuídas](https://bergabruno.github.io/bancada/labs/sd-transacoes-distribuidas/)
+- [System design na prática: entrevistas](https://bergabruno.github.io/bancada/labs/sd-entrevistas/)
 
-_6 pronto(s) · 28 em breve._
+_10 pronto(s) · 24 em breve._
 
 ### Engenharia de IA
 
@@ -202,7 +217,9 @@ _0 pronto(s) · 10 em breve._
 
 ```
 index.html            página da trilha (home do Pages)
+trilha.js             dados da trilha: módulos e labs, na ordem (fonte única)
 motor/                motor único: motor.js + motor.css, usado por todos os labs
+nav/                  navegação entre labs (⌂, anterior, próximo), lida de trilha.js
 labs/<id>/            index.html (casca) + tema.js (conteúdo e simulação do lab)
 skill/criar-lab/      skill que gera labs novos
 ```
@@ -215,10 +232,10 @@ Um lab é **só um `tema.js`**: dados, textos e uma simulação pequena. O motor
 2. Peça: "crie um lab sobre X". A skill quebra o tema em subhabilidades, desenha o palco e escreve o
    `tema.js` seguindo o contrato em `skill/criar-lab/references/tema-schema.md`.
 3. Para publicar aqui: crie `labs/<id>/` (o `id` é o campo `id` do `window.TEMA`), grave o `tema.js`
-   e copie o `index.html` de outro lab, trocando só o `<title>`. Ele já aponta para `../../motor/`.
+   e copie o `index.html` de outro lab, trocando só o `<title>`. Ele já aponta para `../../motor/` e `../../nav/`.
 4. Confira com `node --check labs/<id>/tema.js` (o CI faz isso em todo push) e
    `node skill/criar-lab/assets/validar_tema.js labs/<id>/tema.js --strict-decision`,
-   e acrescente o lab em `index.html`.
+   e preencha o `id` do lab em `trilha.js` (troca o "em breve" pelo link e entra na navegação).
 
 ## Aviso
 
