@@ -21,7 +21,7 @@ window.TRILHA=[
   ['Controle de fluxo, loops e operadores',''],
   ['Arrays e Strings básicas','java-arrays-strings'],
   ['Classes e objetos do zero',''],
-  ['Encapsulamento, herança e polimorfismo',''],
+  ['Encapsulamento, herança e polimorfismo','java-oo-pilares'],
   ['Interfaces e classes abstratas',''],
   ['Entrada e saída no console e em arquivos',''],
   ['Do arquivo único ao projeto: Maven e Gradle em 30 minutos',''],
