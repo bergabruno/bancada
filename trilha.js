@@ -377,7 +377,7 @@ window.TRILHA=[
   ['LangChain4j na prática','ia-langchain4j'],
   ['Function calling em Java',''],
   ['Busca híbrida: BM25 + vetores','ia-busca-hibrida'],
-  ['Reranking e cross-encoders',''],
+  ['Reranking e cross-encoders','ia-reranking'],
   ['GraphRAG e grafos de conhecimento','ia-graphrag'],
   ['Bancos vetoriais: pgvector e alternativas',''],
   ['Chunking avançado',''],
