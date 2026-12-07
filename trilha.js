@@ -15,7 +15,7 @@ window.TRILHA=[
   ['JAR: empacotar, executar e o MANIFEST','java-jar-manifest'],
   ['Erro de compilação × erro em tempo de execução',''],
   ['Ler um stack trace',''],
-  ['Interpretação e JIT: por que o Java esquenta',''],
+  ['Interpretação e JIT: por que o Java esquenta','java-jit'],
   ['Variáveis, tipos e memória: stack e heap para iniciantes',''],
   ['Garbage collector explicado do zero',''],
   ['Controle de fluxo, loops e operadores',''],
