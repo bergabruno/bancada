@@ -12,7 +12,7 @@ window.TRILHA=[
   ['jshell: experimentar Java sem projeto',''],
   ['Método main, argumentos e código de saída','java-main-args'],
   ['Pacotes, imports e classpath','java-pacotes-classpath'],
-  ['JAR: empacotar, executar e o MANIFEST',''],
+  ['JAR: empacotar, executar e o MANIFEST','java-jar-manifest'],
   ['Erro de compilação × erro em tempo de execução',''],
   ['Ler um stack trace',''],
   ['Interpretação e JIT: por que o Java esquenta',''],
