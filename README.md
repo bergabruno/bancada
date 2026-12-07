@@ -26,7 +26,7 @@ logo depois de o tutor dar a resposta, e há revisões surpresa. O progresso fic
 
 ## Trilha
 
-389 labs planejados em 19 módulos, 59 já prontos. Siga na ordem: cada lab usa o que veio antes.
+389 labs planejados em 19 módulos, 83 já prontos. Siga na ordem: cada lab usa o que veio antes.
 Uns 30 minutos por dia. A lista completa, com os que estão em breve, fica na [página da trilha](https://bergabruno.github.io/bancada/).
 
 Dentro de um lab, o topo tem **⌂** (volta para a trilha) e **‹ ›** (lab anterior e próximo, na ordem da trilha).
@@ -36,7 +36,32 @@ Na tela Progresso aparece o atalho para o próximo lab.
 
 Comece aqui. O que acontece do arquivo .java até o programa rodar: compilação, bytecode, JVM e o básico da linguagem.
 
-_0 pronto(s) · 24 em breve._
+- [O que é Java: linguagem, JVM, JDK e JRE](https://bergabruno.github.io/bancada/labs/java-o-que-e/)
+- [Versões do Java, LTS e distribuições do JDK](https://bergabruno.github.io/bancada/labs/java-versoes-jdk/)
+- [Do código ao programa: o que é compilar](https://bergabruno.github.io/bancada/labs/java-compilar/)
+- [javac na prática: de .java para .class](https://bergabruno.github.io/bancada/labs/javac-pratica/)
+- [O que é bytecode e por que ele existe](https://bergabruno.github.io/bancada/labs/java-bytecode/)
+- [java: como a JVM carrega e executa um programa](https://bergabruno.github.io/bancada/labs/java-executar-jvm/)
+- [Rodar um arquivo sem compilar antes (source launcher)](https://bergabruno.github.io/bancada/labs/java-source-launcher/)
+- [jshell: experimentar Java sem projeto](https://bergabruno.github.io/bancada/labs/java-jshell/)
+- [Método main, argumentos e código de saída](https://bergabruno.github.io/bancada/labs/java-main-args/)
+- [Pacotes, imports e classpath](https://bergabruno.github.io/bancada/labs/java-pacotes-classpath/)
+- [JAR: empacotar, executar e o MANIFEST](https://bergabruno.github.io/bancada/labs/java-jar-manifest/)
+- [Erro de compilação × erro em tempo de execução](https://bergabruno.github.io/bancada/labs/java-erros-compilacao-execucao/)
+- [Ler um stack trace](https://bergabruno.github.io/bancada/labs/java-stack-trace/)
+- [Interpretação e JIT: por que o Java esquenta](https://bergabruno.github.io/bancada/labs/java-jit/)
+- [Variáveis, tipos e memória: stack e heap para iniciantes](https://bergabruno.github.io/bancada/labs/java-stack-heap/)
+- [Garbage collector explicado do zero](https://bergabruno.github.io/bancada/labs/java-gc-do-zero/)
+- [Controle de fluxo, loops e operadores](https://bergabruno.github.io/bancada/labs/java-controle-fluxo/)
+- [Arrays e Strings básicas](https://bergabruno.github.io/bancada/labs/java-arrays-strings/)
+- [Classes e objetos do zero](https://bergabruno.github.io/bancada/labs/java-classes-objetos/)
+- [Encapsulamento, herança e polimorfismo](https://bergabruno.github.io/bancada/labs/java-oo-pilares/)
+- [Interfaces e classes abstratas](https://bergabruno.github.io/bancada/labs/java-interfaces-abstratas/)
+- [Entrada e saída no console e em arquivos](https://bergabruno.github.io/bancada/labs/java-entrada-saida/)
+- [Do arquivo único ao projeto: Maven e Gradle em 30 minutos](https://bergabruno.github.io/bancada/labs/java-maven-gradle/)
+- [Ferramentas do JDK: javadoc, jar, jdeps e jlink](https://bergabruno.github.io/bancada/labs/java-ferramentas-jdk/)
+
+_24 pronto(s) · 0 em breve._
 
 ### Java e engenharia de código
 
@@ -211,7 +236,6 @@ _15 pronto(s) · 27 em breve._
 O lado humano e de processo: decidir, comunicar e liderar.
 
 _0 pronto(s) · 10 em breve._
-
 
 ## Estrutura
 
