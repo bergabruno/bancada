@@ -1,0 +1,10 @@
+/* Navegação da bancada (nav.js): usa as variáveis de cor do motor. */
+.bnav{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;padding:0 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font:700 18px/1 'Schibsted Grotesk',system-ui,sans-serif;flex:none;box-sizing:border-box}
+.bnav:hover,.bnav:focus-visible{border-color:var(--blue);outline:none}
+.bnav.off{opacity:.35}
+.bnav-pn{display:inline-flex;gap:6px;flex:none}
+.bnav-card{display:flex;flex-direction:column;gap:10px;margin:24px 0 8px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--s1)}
+.bnav-pos{margin:0;font-size:13px;color:var(--mute)}
+.bnav-card .bnav{justify-content:flex-start;font-size:15px;font-weight:700;min-height:44px;padding:0 14px}
+.bnav-card .go{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 15%,transparent)}
+@media (max-width:420px){.prog{display:none}}
