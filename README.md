@@ -26,7 +26,7 @@ logo depois de o tutor dar a resposta, e há revisões surpresa. O progresso fic
 
 ## Trilha
 
-389 labs planejados em 19 módulos, 92 já prontos. Siga na ordem: cada lab usa o que veio antes.
+389 labs planejados em 19 módulos, 93 já prontos. Siga na ordem: cada lab usa o que veio antes.
 Uns 30 minutos por dia. A lista completa, com os que estão em breve, fica na [página da trilha](https://bergabruno.github.io/bancada/).
 
 Dentro de um lab, o topo tem **⌂** (volta para a trilha) e **‹ ›** (lab anterior e próximo, na ordem da trilha).
@@ -238,8 +238,9 @@ Do modelo por dentro ao conhecimento (RAG, wiki), depois agentes, operação e t
 - [Busca híbrida: BM25 + vetores](https://bergabruno.github.io/bancada/labs/ia-busca-hibrida/)
 - [Reranking e cross-encoders](https://bergabruno.github.io/bancada/labs/ia-reranking/)
 - [GraphRAG e grafos de conhecimento](https://bergabruno.github.io/bancada/labs/ia-graphrag/)
+- [Bancos vetoriais: pgvector e alternativas](https://bergabruno.github.io/bancada/labs/ia-bancos-vetoriais/)
 
-_23 pronto(s) · 19 em breve._
+_24 pronto(s) · 18 em breve._
 
 ### Carreira e prática de engenharia
 
