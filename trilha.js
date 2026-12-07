@@ -371,7 +371,7 @@ window.TRILHA=[
   ['Squad agêntica e harness','squad-agentica'],
   ['LLMOps e modelos locais','llmops'],
   ['Fine-tuning e LoRA','fine-tuning'],
-  ['Tokenização e custo na prática',''],
+  ['Tokenização e custo na prática','ia-tokenizacao-custo'],
   ['Prompt caching','ia-prompt-caching'],
   ['Streaming de respostas de LLM','ia-streaming'],
   ['LangChain4j na prática',''],
