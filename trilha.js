@@ -24,7 +24,7 @@ window.TRILHA=[
   ['Encapsulamento, herança e polimorfismo','java-oo-pilares'],
   ['Interfaces e classes abstratas','java-interfaces-abstratas'],
   ['Entrada e saída no console e em arquivos','java-entrada-saida'],
-  ['Do arquivo único ao projeto: Maven e Gradle em 30 minutos',''],
+  ['Do arquivo único ao projeto: Maven e Gradle em 30 minutos','java-maven-gradle'],
   ['Ferramentas do JDK: javadoc, jar, jdeps e jlink','java-ferramentas-jdk']]],
  ['Java e engenharia de código','Depois dos fundamentos: da linguagem moderna ao design do código; a base para todo o resto.',[
   ['Java moderno','java-moderno'],
