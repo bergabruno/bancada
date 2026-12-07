@@ -140,8 +140,9 @@ Um lab é **só um `tema.js`**: dados, textos e uma simulação pequena. O motor
    `tema.js` seguindo o contrato em `skill/criar-lab/references/tema-schema.md`.
 3. Para publicar aqui: crie `labs/<id>/` (o `id` é o campo `id` do `window.TEMA`), grave o `tema.js`
    e copie o `index.html` de outro lab, trocando só o `<title>`. Ele já aponta para `../../motor/`.
-4. Confira com `node --check labs/<id>/tema.js` (o CI faz isso em todo push) e acrescente o lab
-   em `index.html`.
+4. Confira com `node --check labs/<id>/tema.js` (o CI faz isso em todo push) e
+   `node skill/criar-lab/assets/validar_tema.js labs/<id>/tema.js --strict-decision`,
+   e acrescente o lab em `index.html`.
 
 ## Aviso
 
