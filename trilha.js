@@ -381,7 +381,7 @@ window.TRILHA=[
   ['GraphRAG e grafos de conhecimento','ia-graphrag'],
   ['Bancos vetoriais: pgvector e alternativas','ia-bancos-vetoriais'],
   ['Chunking avançado','ia-chunking-avancado'],
-  ['Memória de agentes',''],
+  ['Memória de agentes','ia-memoria-agentes'],
   ['Planejamento e ReAct',''],
   ['Avaliação de agentes',''],
   ['Observabilidade de LLM',''],
