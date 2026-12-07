@@ -374,7 +374,7 @@ window.TRILHA=[
   ['Tokenização e custo na prática','ia-tokenizacao-custo'],
   ['Prompt caching','ia-prompt-caching'],
   ['Streaming de respostas de LLM','ia-streaming'],
-  ['LangChain4j na prática',''],
+  ['LangChain4j na prática','ia-langchain4j'],
   ['Function calling em Java',''],
   ['Busca híbrida: BM25 + vetores',''],
   ['Reranking e cross-encoders',''],
