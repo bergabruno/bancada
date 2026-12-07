@@ -375,7 +375,7 @@ window.TRILHA=[
   ['Prompt caching','ia-prompt-caching'],
   ['Streaming de respostas de LLM','ia-streaming'],
   ['LangChain4j na prática','ia-langchain4j'],
-  ['Function calling em Java',''],
+  ['Function calling em Java','ia-function-calling-java'],
   ['Busca híbrida: BM25 + vetores','ia-busca-hibrida'],
   ['Reranking e cross-encoders','ia-reranking'],
   ['GraphRAG e grafos de conhecimento','ia-graphrag'],
