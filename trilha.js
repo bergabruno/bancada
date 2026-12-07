@@ -9,7 +9,7 @@ window.TRILHA=[
   ['O que é bytecode e por que ele existe','java-bytecode'],
   ['java: como a JVM carrega e executa um programa','java-executar-jvm'],
   ['Rodar um arquivo sem compilar antes (source launcher)','java-source-launcher'],
-  ['jshell: experimentar Java sem projeto',''],
+  ['jshell: experimentar Java sem projeto','java-jshell'],
   ['Método main, argumentos e código de saída','java-main-args'],
   ['Pacotes, imports e classpath','java-pacotes-classpath'],
   ['JAR: empacotar, executar e o MANIFEST','java-jar-manifest'],
