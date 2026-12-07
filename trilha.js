@@ -37,7 +37,7 @@ window.TRILHA=[
   ['Testes','testes'],
   ['Arquitetura hexagonal','hexagonal']]],
  ['Java: linguagem a fundo','Da sintaxe aos detalhes que mudam o comportamento do programa.',[
-  ['Tipos primitivos, wrappers e autoboxing',''],
+  ['Tipos primitivos, wrappers e autoboxing','java-primitivos-wrappers'],
   ['Strings, StringBuilder e text blocks',''],
   ['equals, hashCode e compareTo',''],
   ['Imutabilidade e objetos de valor',''],
