@@ -19,7 +19,7 @@ window.TRILHA=[
   ['Variáveis, tipos e memória: stack e heap para iniciantes','java-stack-heap'],
   ['Garbage collector explicado do zero','java-gc-do-zero'],
   ['Controle de fluxo, loops e operadores',''],
-  ['Arrays e Strings básicas',''],
+  ['Arrays e Strings básicas','java-arrays-strings'],
   ['Classes e objetos do zero',''],
   ['Encapsulamento, herança e polimorfismo',''],
   ['Interfaces e classes abstratas',''],
