@@ -14,7 +14,7 @@ window.TRILHA=[
   ['Pacotes, imports e classpath','java-pacotes-classpath'],
   ['JAR: empacotar, executar e o MANIFEST','java-jar-manifest'],
   ['Erro de compilação × erro em tempo de execução','java-erros-compilacao-execucao'],
-  ['Ler um stack trace',''],
+  ['Ler um stack trace','java-stack-trace'],
   ['Interpretação e JIT: por que o Java esquenta','java-jit'],
   ['Variáveis, tipos e memória: stack e heap para iniciantes','java-stack-heap'],
   ['Garbage collector explicado do zero','java-gc-do-zero'],
