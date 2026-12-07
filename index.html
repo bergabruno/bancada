@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trilha de labs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* VOICE: índice de uma bancada de estudos, direto
+IDEA: o painel de trilhos de uma estação: cada lab é uma parada numerada
+PICTURE: barra de progresso da trilha e trilhos por módulo
+COLOUR/TYPE: preto, azul = disponível, cinza tracejado = em breve; Schibsted Grotesk + JetBrains Mono nos números
+LAYOUT: uma coluna, módulos com lista de paradas */
+:root{color-scheme:dark;--bg:#000;--s1:#0f0f10;--s2:#1a1a1c;--line:#2a2a2e;--ink:#f2f2f3;--mute:#a1a1aa;--blue:#4d8dff;--blue-s:#4d8dff26;--red:#ff4f5f}
+:root[data-theme=light]{color-scheme:light;--bg:#f4f6fb;--s1:#fff;--s2:#e9eef7;--line:#d3dbea;--ink:#0d1320;--mute:#56637c;--blue:#2563eb;--blue-s:#2563eb1f;--red:#e0293d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{max-width:860px;margin:0 auto;padding:clamp(20px,5vw,48px) max(16px,4vw) 60px}
+</style>
+</head>
+<body>
+<style>
+h1{font-size:clamp(32px,7vw,52px);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.lead{color:var(--mute);font-size:17px;max-width:62ch;margin:0 0 18px}
+.meter{display:flex;align-items:center;gap:12px;margin:6px 0 4px}
+.track{flex:1;height:10px;border-radius:999px;background:var(--s2);overflow:hidden}.track i{display:block;height:100%;background:var(--blue)}
+.meter b{font:500 14px 'JetBrains Mono',monospace;white-space:nowrap}
+.note{font-size:13.5px;color:var(--mute);margin:6px 0 26px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.filters button{font:600 14px 'Schibsted Grotesk',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.filters button.on{border-color:var(--blue);background:var(--blue-s)}
+</style>
+<main>
+<h1>Trilha de labs de engenharia</h1>
+<p class="lead">Siga na ordem: cada lab usa o que veio antes. Um lab por dia, uns 30 minutos. Cada lab tem 7 telas: início, contexto com o sistema rodando, passo a passo, laboratório livre, cenários de aposta, tutor socrático e progresso.</p>
+<div class="meter"><div class="track"><i id="bar"></i></div><b id="cnt"></b></div>
+<p class="note">Simulações didáticas, com domínio fictício e regras públicas. Labs “em breve” ainda estão sendo construídos.</p>
+<div class="filters" id="filters"></div>
+
+<style>
+.mod{margin:0 0 28px}
+.mod h2{font-size:22px;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
+.mod p{margin:0 0 10px;color:var(--mute);font-size:14.5px}
+.list{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:16px}
+.list li{position:relative;padding-left:22px}
+.list li::before{content:"";position:absolute;left:-7px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+.list li.ok::before{background:var(--blue);border-color:var(--blue)}
+.list a,.list span.soon{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 12px;margin:4px 0;border-radius:12px;text-decoration:none;color:var(--ink);border:1px solid transparent}
+.list a{background:var(--s1);border-color:var(--line)}
+.list a:hover,.list a:focus-visible{border-color:var(--blue);outline:none}
+.list span.soon{color:var(--mute);border:1px dashed var(--line)}
+.n{font:500 13px 'JetBrains Mono',monospace;color:var(--mute);width:2.2em;flex:none}
+.t{flex:1;font-weight:600}
+.tag{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.list a .tag{color:var(--blue)}
+footer{margin-top:30px;font-size:13px;color:var(--mute)}
+</style>
+<div id="mods"></div>
+<footer>Bruno Bergamasco (berga) · estudos pessoais; conteúdo não representa empregador.</footer>
+</main>
+<script>
+{
+const U=s=>'labs/'+s+'/';
+const M=[
+ ['Java e engenharia de código','Comece aqui. Da linguagem ao design do código; a base para todo o resto.',[
+  ['Java moderno','java-moderno'],['Threads e virtual threads','java-threads'],['JVM por dentro: memória e GC','jvm-memoria-gc'],['Spring por dentro','spring-por-dentro'],['JPA e transações','jpa-transacoes'],['SOLID','solid'],['Design patterns','design-patterns'],['Testes','testes'],['Arquitetura hexagonal','hexagonal']]],
+ ['DDD, APIs e segurança','Depois do código: modelar o domínio, expor contratos e proteger quem acessa o quê.',[
+  ['DDD tático','ddd-tatico'],['Design de APIs e contratos','design-apis'],['OAuth2 e JWT','oauth2-jwt'],['Autorização e multi-tenancy','autorizacao-multitenancy'],['AppSec e threat modeling','']]],
+ ['Consistência e dados','Usa JPA e APIs: saldo correto, pagamento sem duplicidade e banco saudável.',[
+  ['Concorrência, locks e isolation','concorrencia-locks'],['Idempotência ponta a ponta','idempotencia'],['Dinheiro, ledger e conciliação',''],['Performance de banco',''],['Cache na prática','cache'],['Migrations e CDC','']]],
+ ['Sistemas distribuídos','Quando o fluxo atravessa serviços: falhas parciais, mensagens e consistência.',[
+  ['Resiliência de APIs','resiliencia'],['Kafka na prática','kafka'],['Mensageria confiável e DLQ','mensageria-dlq'],['Sagas e outbox','sagas-outbox'],['Workflows e state machines',''],['CQRS e Event Sourcing','cqrs-event-sourcing'],['Tempo real: polling, SSE e WebSocket','tempo-real']]],
+ ['Produção e operações','Com o sistema no ar: observar, medir, proteger e publicar com segurança.',[
+  ['Observabilidade','observabilidade'],['SRE e SLO','sre-slo'],['Performance engineering','performance-engineering'],['Rate limiting e proteção de fluxos',''],['Jobs e batch distribuídos',''],['CI/CD e deploy seguro','cicd-deploy'],['Cloud native e Kubernetes','']]],
+ ['System Design Engineering','Junta tudo: requisitos, capacidade, consistência, falhas e defesa de decisões.',[
+  ['System Design: fundamentos e metodologia','sd-fundamentos'],['Coupling, cohesion e service boundaries','sd-acoplamento'],['Comunicação síncrona e assíncrona','sd-sync-async'],['Escalabilidade e capacity planning','sd-escalabilidade'],['Arquitetura de dados e escala de banco',''],['Consistência e dados distribuídos','sd-consistencia'],['Consenso e coordenação distribuída','sd-consenso'],['Tolerância a falhas e alta disponibilidade',''],['Transações distribuídas',''],['System design na prática: entrevistas','']]],
+ ['Engenharia de IA','Do modelo por dentro ao conhecimento (RAG, wiki), depois agentes, operação e treino.',[
+  ['LLM por dentro','llm-por-dentro'],['Prompt e contexto','prompt-contexto'],['Saída estruturada','saida-estruturada'],['Embeddings','embeddings'],['RAG ponta a ponta','rag'],['Evals e LLM-as-judge','evals'],['LLM Wiki na prática','llm-wiki'],['MCP e tool calling','mcp-tools'],['Agentes e multiagente','agentes'],['Guardrails e human-in-the-loop','guardrails'],['Hooks de agentes','hooks-agentes'],['SDD com agentes','sdd'],['Squad agêntica e harness','squad-agentica'],['LLMOps e modelos locais','llmops'],['Fine-tuning e LoRA','fine-tuning']]]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let n=0,total=0,ready=0;
+const html=M.map(([t,d,labs],mi)=>`<section class="mod" data-m="${mi}"><h2>${esc(t)}</h2><p>${esc(d)} ${labs.filter(l=>l[1]).length} de ${labs.length} prontos.</p><ol class="list">${labs.map(([name,slug])=>{n++;total++;if(slug)ready++;const num=String(n).padStart(2,'0');
+ return slug?`<li class="ok"><a href="${U(slug)}" target="_blank" rel="noopener"><span class="n">${num}</span><span class="t">${esc(name)}</span><span class="tag">abrir →</span></a></li>`:`<li><span class="soon"><span class="n">${num}</span><span class="t">${esc(name)}</span><span class="tag">em breve</span></span></li>`}).join('')}</ol></section>`).join('');
+document.getElementById('mods').innerHTML=html;
+document.getElementById('bar').style.width=(ready/total*100)+'%';
+document.getElementById('cnt').textContent=ready+' de '+total+' labs';
+const f=document.getElementById('filters');
+f.innerHTML=['Todos',...M.map(m=>m[0])].map((t,i)=>`<button class="${i?'':'on'}" data-i="${i-1}">${esc(t)}</button>`).join('');
+f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const i=+b.dataset.i;
+ document.querySelectorAll('.mod').forEach(s=>s.hidden=i>=0&&+s.dataset.m!==i)});
+}
+</script>
+</body>
+</html>
