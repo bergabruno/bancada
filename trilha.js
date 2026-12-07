@@ -16,7 +16,7 @@ window.TRILHA=[
   ['Erro de compilação × erro em tempo de execução','java-erros-compilacao-execucao'],
   ['Ler um stack trace',''],
   ['Interpretação e JIT: por que o Java esquenta','java-jit'],
-  ['Variáveis, tipos e memória: stack e heap para iniciantes',''],
+  ['Variáveis, tipos e memória: stack e heap para iniciantes','java-stack-heap'],
   ['Garbage collector explicado do zero',''],
   ['Controle de fluxo, loops e operadores',''],
   ['Arrays e Strings básicas',''],
