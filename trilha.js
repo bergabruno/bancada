@@ -11,7 +11,7 @@ window.TRILHA=[
   ['Rodar um arquivo sem compilar antes (source launcher)','java-source-launcher'],
   ['jshell: experimentar Java sem projeto',''],
   ['Método main, argumentos e código de saída','java-main-args'],
-  ['Pacotes, imports e classpath',''],
+  ['Pacotes, imports e classpath','java-pacotes-classpath'],
   ['JAR: empacotar, executar e o MANIFEST',''],
   ['Erro de compilação × erro em tempo de execução',''],
   ['Ler um stack trace',''],
