@@ -2,7 +2,7 @@
 // Cada módulo: [título, descrição, [[nome do lab, id da pasta em labs/ ou "" se em breve], ...]]
 window.TRILHA=[
  ['Java do zero: como a ferramenta funciona','Comece aqui. O que acontece do arquivo .java até o programa rodar: compilação, bytecode, JVM e o básico da linguagem.',[
-  ['O que é Java: linguagem, JVM, JDK e JRE',''],
+  ['O que é Java: linguagem, JVM, JDK e JRE','java-o-que-e'],
   ['Versões do Java, LTS e distribuições do JDK',''],
   ['Do código ao programa: o que é compilar',''],
   ['javac na prática: de .java para .class',''],
