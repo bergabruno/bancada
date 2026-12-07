@@ -378,7 +378,7 @@ window.TRILHA=[
   ['Function calling em Java',''],
   ['Busca híbrida: BM25 + vetores',''],
   ['Reranking e cross-encoders',''],
-  ['GraphRAG e grafos de conhecimento',''],
+  ['GraphRAG e grafos de conhecimento','ia-graphrag'],
   ['Bancos vetoriais: pgvector e alternativas',''],
   ['Chunking avançado',''],
   ['Memória de agentes',''],
