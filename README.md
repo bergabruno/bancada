@@ -26,101 +26,171 @@ logo depois de o tutor dar a resposta, e há revisões surpresa. O progresso fic
 
 ## Trilha
 
-Siga na ordem: cada lab usa o que veio antes. Um lab por dia, uns 30 minutos.
+365 labs planejados, um por dia do ano, em 18 módulos. Siga na ordem: cada lab usa o que veio antes.
+Uns 30 minutos por dia. A lista completa, com os que estão em breve, fica na [página da trilha](https://bergabruno.github.io/bancada/).
 
 ### Java e engenharia de código
 
 Comece aqui. Da linguagem ao design do código; a base para todo o resto.
 
-01. [Java moderno](https://bergabruno.github.io/bancada/labs/java-moderno/)
-02. [Threads e virtual threads](https://bergabruno.github.io/bancada/labs/java-threads/)
-03. [JVM por dentro: memória e GC](https://bergabruno.github.io/bancada/labs/jvm-memoria-gc/)
-04. [Spring por dentro](https://bergabruno.github.io/bancada/labs/spring-por-dentro/)
-05. [JPA e transações](https://bergabruno.github.io/bancada/labs/jpa-transacoes/)
-06. [SOLID](https://bergabruno.github.io/bancada/labs/solid/)
-07. [Design patterns](https://bergabruno.github.io/bancada/labs/design-patterns/)
-08. [Testes](https://bergabruno.github.io/bancada/labs/testes/)
-09. [Arquitetura hexagonal](https://bergabruno.github.io/bancada/labs/hexagonal/)
+- [Java moderno](https://bergabruno.github.io/bancada/labs/java-moderno/)
+- [Threads e virtual threads](https://bergabruno.github.io/bancada/labs/java-threads/)
+- [JVM por dentro: memória e GC](https://bergabruno.github.io/bancada/labs/jvm-memoria-gc/)
+- [Spring por dentro](https://bergabruno.github.io/bancada/labs/spring-por-dentro/)
+- [JPA e transações](https://bergabruno.github.io/bancada/labs/jpa-transacoes/)
+- [SOLID](https://bergabruno.github.io/bancada/labs/solid/)
+- [Design patterns](https://bergabruno.github.io/bancada/labs/design-patterns/)
+- [Testes](https://bergabruno.github.io/bancada/labs/testes/)
+- [Arquitetura hexagonal](https://bergabruno.github.io/bancada/labs/hexagonal/)
+
+_9 pronto(s) · 0 em breve._
+
+### Java: linguagem a fundo
+
+Da sintaxe aos detalhes que mudam o comportamento do programa.
+
+_0 pronto(s) · 30 em breve._
+
+### Java: coleções, streams e algoritmos
+
+Estruturas de dados no dia a dia e o custo real de cada escolha.
+
+_0 pronto(s) · 20 em breve._
+
+### Java: concorrência a fundo
+
+Depois de threads e virtual threads: memória, sincronização e composição assíncrona.
+
+_0 pronto(s) · 20 em breve._
+
+### JVM: desempenho e diagnóstico
+
+O que a JVM faz com o seu código e como investigar quando algo vai mal.
+
+_0 pronto(s) · 18 em breve._
+
+### Spring a fundo
+
+O ecossistema Spring peça por peça, com o que acontece por baixo.
+
+_0 pronto(s) · 29 em breve._
+
+### Testes e qualidade a fundo
+
+Do teste unitário à análise estática: confiança para mudar o código.
+
+_0 pronto(s) · 17 em breve._
+
+### Build, ferramentas e fluxo
+
+As ferramentas em volta do código: build, versionamento e depuração.
+
+_0 pronto(s) · 11 em breve._
+
+### Fundamentos de computação
+
+A base por trás de tudo: hardware, sistema operacional, rede e criptografia.
+
+_0 pronto(s) · 10 em breve._
 
 ### DDD, APIs e segurança
 
 Depois do código: modelar o domínio, expor contratos e proteger quem acessa o quê.
 
-10. [DDD tático](https://bergabruno.github.io/bancada/labs/ddd-tatico/)
-11. [Design de APIs e contratos](https://bergabruno.github.io/bancada/labs/design-apis/)
-12. [OAuth2 e JWT](https://bergabruno.github.io/bancada/labs/oauth2-jwt/)
-13. [Autorização e multi-tenancy](https://bergabruno.github.io/bancada/labs/autorizacao-multitenancy/)
-14. AppSec e threat modeling · _em breve_
+- [DDD tático](https://bergabruno.github.io/bancada/labs/ddd-tatico/)
+- [Design de APIs e contratos](https://bergabruno.github.io/bancada/labs/design-apis/)
+- [OAuth2 e JWT](https://bergabruno.github.io/bancada/labs/oauth2-jwt/)
+- [Autorização e multi-tenancy](https://bergabruno.github.io/bancada/labs/autorizacao-multitenancy/)
+
+_4 pronto(s) · 19 em breve._
 
 ### Consistência e dados
 
 Usa JPA e APIs: saldo correto, pagamento sem duplicidade e banco saudável.
 
-15. [Concorrência, locks e isolation](https://bergabruno.github.io/bancada/labs/concorrencia-locks/)
-16. [Idempotência ponta a ponta](https://bergabruno.github.io/bancada/labs/idempotencia/)
-17. Dinheiro, ledger e conciliação · _em breve_
-18. Performance de banco · _em breve_
-19. [Cache na prática](https://bergabruno.github.io/bancada/labs/cache/)
-20. Migrations e CDC · _em breve_
+- [Concorrência, locks e isolation](https://bergabruno.github.io/bancada/labs/concorrencia-locks/)
+- [Idempotência ponta a ponta](https://bergabruno.github.io/bancada/labs/idempotencia/)
+- [Cache na prática](https://bergabruno.github.io/bancada/labs/cache/)
+
+_3 pronto(s) · 20 em breve._
 
 ### Sistemas distribuídos
 
 Quando o fluxo atravessa serviços: falhas parciais, mensagens e consistência.
 
-21. [Resiliência de APIs](https://bergabruno.github.io/bancada/labs/resiliencia/)
-22. [Kafka na prática](https://bergabruno.github.io/bancada/labs/kafka/)
-23. [Mensageria confiável e DLQ](https://bergabruno.github.io/bancada/labs/mensageria-dlq/)
-24. [Sagas e outbox](https://bergabruno.github.io/bancada/labs/sagas-outbox/)
-25. Workflows e state machines · _em breve_
-26. [CQRS e Event Sourcing](https://bergabruno.github.io/bancada/labs/cqrs-event-sourcing/)
-27. [Tempo real: polling, SSE e WebSocket](https://bergabruno.github.io/bancada/labs/tempo-real/)
+- [Resiliência de APIs](https://bergabruno.github.io/bancada/labs/resiliencia/)
+- [Kafka na prática](https://bergabruno.github.io/bancada/labs/kafka/)
+- [Mensageria confiável e DLQ](https://bergabruno.github.io/bancada/labs/mensageria-dlq/)
+- [Sagas e outbox](https://bergabruno.github.io/bancada/labs/sagas-outbox/)
+- [CQRS e Event Sourcing](https://bergabruno.github.io/bancada/labs/cqrs-event-sourcing/)
+- [Tempo real: polling, SSE e WebSocket](https://bergabruno.github.io/bancada/labs/tempo-real/)
+
+_6 pronto(s) · 16 em breve._
+
+### Dados e streaming
+
+Quando os dados saem do banco da aplicação: análise, pipelines e streaming.
+
+_0 pronto(s) · 9 em breve._
 
 ### Produção e operações
 
 Com o sistema no ar: observar, medir, proteger e publicar com segurança.
 
-28. [Observabilidade](https://bergabruno.github.io/bancada/labs/observabilidade/)
-29. [SRE e SLO](https://bergabruno.github.io/bancada/labs/sre-slo/)
-30. [Performance engineering](https://bergabruno.github.io/bancada/labs/performance-engineering/)
-31. Rate limiting e proteção de fluxos · _em breve_
-32. Jobs e batch distribuídos · _em breve_
-33. [CI/CD e deploy seguro](https://bergabruno.github.io/bancada/labs/cicd-deploy/)
-34. Cloud native e Kubernetes · _em breve_
+- [Observabilidade](https://bergabruno.github.io/bancada/labs/observabilidade/)
+- [SRE e SLO](https://bergabruno.github.io/bancada/labs/sre-slo/)
+- [Performance engineering](https://bergabruno.github.io/bancada/labs/performance-engineering/)
+- [CI/CD e deploy seguro](https://bergabruno.github.io/bancada/labs/cicd-deploy/)
+
+_4 pronto(s) · 20 em breve._
+
+### Arquitetura e design de software
+
+Estilos de arquitetura, migração e como comparar alternativas.
+
+_0 pronto(s) · 14 em breve._
 
 ### System Design Engineering
 
 Junta tudo: requisitos, capacidade, consistência, falhas e defesa de decisões.
 
-35. [System Design: fundamentos e metodologia](https://bergabruno.github.io/bancada/labs/sd-fundamentos/)
-36. [Coupling, cohesion e service boundaries](https://bergabruno.github.io/bancada/labs/sd-acoplamento/)
-37. [Comunicação síncrona e assíncrona](https://bergabruno.github.io/bancada/labs/sd-sync-async/)
-38. [Escalabilidade e capacity planning](https://bergabruno.github.io/bancada/labs/sd-escalabilidade/)
-39. Arquitetura de dados e escala de banco · _em breve_
-40. [Consistência e dados distribuídos](https://bergabruno.github.io/bancada/labs/sd-consistencia/)
-41. [Consenso e coordenação distribuída](https://bergabruno.github.io/bancada/labs/sd-consenso/)
-42. Tolerância a falhas e alta disponibilidade · _em breve_
-43. Transações distribuídas · _em breve_
-44. System design na prática: entrevistas · _em breve_
+- [System Design: fundamentos e metodologia](https://bergabruno.github.io/bancada/labs/sd-fundamentos/)
+- [Coupling, cohesion e service boundaries](https://bergabruno.github.io/bancada/labs/sd-acoplamento/)
+- [Comunicação síncrona e assíncrona](https://bergabruno.github.io/bancada/labs/sd-sync-async/)
+- [Escalabilidade e capacity planning](https://bergabruno.github.io/bancada/labs/sd-escalabilidade/)
+- [Consistência e dados distribuídos](https://bergabruno.github.io/bancada/labs/sd-consistencia/)
+- [Consenso e coordenação distribuída](https://bergabruno.github.io/bancada/labs/sd-consenso/)
+
+_6 pronto(s) · 28 em breve._
 
 ### Engenharia de IA
 
 Do modelo por dentro ao conhecimento (RAG, wiki), depois agentes, operação e treino.
 
-45. [LLM por dentro](https://bergabruno.github.io/bancada/labs/llm-por-dentro/)
-46. [Prompt e contexto](https://bergabruno.github.io/bancada/labs/prompt-contexto/)
-47. [Saída estruturada](https://bergabruno.github.io/bancada/labs/saida-estruturada/)
-48. [Embeddings](https://bergabruno.github.io/bancada/labs/embeddings/)
-49. [RAG ponta a ponta](https://bergabruno.github.io/bancada/labs/rag/)
-50. [Evals e LLM-as-judge](https://bergabruno.github.io/bancada/labs/evals/)
-51. [LLM Wiki na prática](https://bergabruno.github.io/bancada/labs/llm-wiki/)
-52. [MCP e tool calling](https://bergabruno.github.io/bancada/labs/mcp-tools/)
-53. [Agentes e multiagente](https://bergabruno.github.io/bancada/labs/agentes/)
-54. [Guardrails e human-in-the-loop](https://bergabruno.github.io/bancada/labs/guardrails/)
-55. [Hooks de agentes](https://bergabruno.github.io/bancada/labs/hooks-agentes/)
-56. [SDD com agentes](https://bergabruno.github.io/bancada/labs/sdd/)
-57. [Squad agêntica e harness](https://bergabruno.github.io/bancada/labs/squad-agentica/)
-58. [LLMOps e modelos locais](https://bergabruno.github.io/bancada/labs/llmops/)
-59. [Fine-tuning e LoRA](https://bergabruno.github.io/bancada/labs/fine-tuning/)
+- [LLM por dentro](https://bergabruno.github.io/bancada/labs/llm-por-dentro/)
+- [Prompt e contexto](https://bergabruno.github.io/bancada/labs/prompt-contexto/)
+- [Saída estruturada](https://bergabruno.github.io/bancada/labs/saida-estruturada/)
+- [Embeddings](https://bergabruno.github.io/bancada/labs/embeddings/)
+- [RAG ponta a ponta](https://bergabruno.github.io/bancada/labs/rag/)
+- [Evals e LLM-as-judge](https://bergabruno.github.io/bancada/labs/evals/)
+- [LLM Wiki na prática](https://bergabruno.github.io/bancada/labs/llm-wiki/)
+- [MCP e tool calling](https://bergabruno.github.io/bancada/labs/mcp-tools/)
+- [Agentes e multiagente](https://bergabruno.github.io/bancada/labs/agentes/)
+- [Guardrails e human-in-the-loop](https://bergabruno.github.io/bancada/labs/guardrails/)
+- [Hooks de agentes](https://bergabruno.github.io/bancada/labs/hooks-agentes/)
+- [SDD com agentes](https://bergabruno.github.io/bancada/labs/sdd/)
+- [Squad agêntica e harness](https://bergabruno.github.io/bancada/labs/squad-agentica/)
+- [LLMOps e modelos locais](https://bergabruno.github.io/bancada/labs/llmops/)
+- [Fine-tuning e LoRA](https://bergabruno.github.io/bancada/labs/fine-tuning/)
+
+_15 pronto(s) · 27 em breve._
+
+### Carreira e prática de engenharia
+
+O lado humano e de processo: decidir, comunicar e liderar.
+
+_0 pronto(s) · 10 em breve._
+
 
 ## Estrutura
 
