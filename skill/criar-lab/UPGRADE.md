@@ -1,6 +1,7 @@
 # Upgrade da skill criar-lab — spec 2.0
 
 - Compatível com o motor v3.0; os arquivos do motor, CSS e index.html foram preservados sem alteração.
+- Motor v3.1 (mesmo contrato do tema.js, nenhum tema muda): palco mais alto e legível no celular, nomes dos nós encolhem para caber, banner de cena fora do diagrama no celular, e tutor em formato de chat (opções como respostas rápidas no próprio chat, palco só aparece quando a pergunta usa, contadores atrás de "Controles", comandos no menu "⋯").
 - Tornou obrigatório o dossiê "Decisão de engenharia" (quando usar, quando evitar, alternativas, trade-offs, falhas e operação).
 - Adicionou o currículo de 50 labs e a regra para ampliar labs existentes sem duplicar temas.
 - Melhorou checklist e fluxo de pesquisa/validação.
