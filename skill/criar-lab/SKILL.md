@@ -3,7 +3,7 @@ name: criar-lab
 description: Cria, revisa ou migra laboratórios interativos de engenharia (palco ao vivo, 7 telas, tutor socrático e provas práticas), incluindo trade-offs, critérios de escolha e cenários de falha. Use quando Bruno pedir um lab sobre um tema, revisar um lab ou atualizar a trilha de 50 laboratórios.
 ---
 
-# Criar laboratório de engenharia (skill spec 2.0 · motor v3.0)
+# Criar laboratório de engenharia (skill spec 2.0 · motor v3.1)
 
 Cada tema vira um lab interativo com **7 telas**: Início, Contexto, Passos, Lab, Cenários, Tutor e Progresso. O Início é leitura sem palco; das telas Contexto a Tutor, o palco animado fica no topo e pode ser recolhido. A experiência é mobile-first e pensada para sessões diárias de aproximadamente 30 minutos.
 

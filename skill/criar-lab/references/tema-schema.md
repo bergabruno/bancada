@@ -1,4 +1,4 @@
-# Contrato do tema.js (motor v3.0)
+# Contrato do tema.js (motor v3.1)
 
 `tema.js` define `window.TEMA` e é carregado antes de `motor.js`. Pode ter funções locais (dentro de uma IIFE) para a simulação.
 
