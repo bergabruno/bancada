@@ -18,7 +18,7 @@ window.TRILHA=[
   ['Interpretação e JIT: por que o Java esquenta','java-jit'],
   ['Variáveis, tipos e memória: stack e heap para iniciantes','java-stack-heap'],
   ['Garbage collector explicado do zero','java-gc-do-zero'],
-  ['Controle de fluxo, loops e operadores',''],
+  ['Controle de fluxo, loops e operadores','java-controle-fluxo'],
   ['Arrays e Strings básicas','java-arrays-strings'],
   ['Classes e objetos do zero',''],
   ['Encapsulamento, herança e polimorfismo','java-oo-pilares'],
