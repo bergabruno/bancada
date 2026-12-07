@@ -372,7 +372,7 @@ window.TRILHA=[
   ['LLMOps e modelos locais','llmops'],
   ['Fine-tuning e LoRA','fine-tuning'],
   ['Tokenização e custo na prática',''],
-  ['Prompt caching',''],
+  ['Prompt caching','ia-prompt-caching'],
   ['Streaming de respostas de LLM',''],
   ['LangChain4j na prática',''],
   ['Function calling em Java',''],
