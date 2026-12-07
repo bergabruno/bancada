@@ -373,7 +373,7 @@ window.TRILHA=[
   ['Fine-tuning e LoRA','fine-tuning'],
   ['Tokenização e custo na prática',''],
   ['Prompt caching','ia-prompt-caching'],
-  ['Streaming de respostas de LLM',''],
+  ['Streaming de respostas de LLM','ia-streaming'],
   ['LangChain4j na prática',''],
   ['Function calling em Java',''],
   ['Busca híbrida: BM25 + vetores',''],
