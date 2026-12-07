@@ -26,12 +26,18 @@ logo depois de o tutor dar a resposta, e há revisões surpresa. O progresso fic
 
 ## Trilha
 
-365 labs planejados, um por dia do ano, em 18 módulos. Siga na ordem: cada lab usa o que veio antes.
+389 labs planejados em 19 módulos, mais de um por dia do ano. Siga na ordem: cada lab usa o que veio antes.
 Uns 30 minutos por dia. A lista completa, com os que estão em breve, fica na [página da trilha](https://bergabruno.github.io/bancada/).
+
+### Java do zero: como a ferramenta funciona
+
+Comece aqui. O que acontece do arquivo .java até o programa rodar: compilação, bytecode, JVM e o básico da linguagem.
+
+_0 pronto(s) · 24 em breve._
 
 ### Java e engenharia de código
 
-Comece aqui. Da linguagem ao design do código; a base para todo o resto.
+Depois dos fundamentos: da linguagem moderna ao design do código; a base para todo o resto.
 
 - [Java moderno](https://bergabruno.github.io/bancada/labs/java-moderno/)
 - [Threads e virtual threads](https://bergabruno.github.io/bancada/labs/java-threads/)
