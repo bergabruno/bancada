@@ -17,7 +17,7 @@ window.TRILHA=[
   ['Ler um stack trace',''],
   ['Interpretação e JIT: por que o Java esquenta','java-jit'],
   ['Variáveis, tipos e memória: stack e heap para iniciantes','java-stack-heap'],
-  ['Garbage collector explicado do zero',''],
+  ['Garbage collector explicado do zero','java-gc-do-zero'],
   ['Controle de fluxo, loops e operadores',''],
   ['Arrays e Strings básicas',''],
   ['Classes e objetos do zero',''],
