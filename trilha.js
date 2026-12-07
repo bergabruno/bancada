@@ -380,7 +380,7 @@ window.TRILHA=[
   ['Reranking e cross-encoders','ia-reranking'],
   ['GraphRAG e grafos de conhecimento','ia-graphrag'],
   ['Bancos vetoriais: pgvector e alternativas','ia-bancos-vetoriais'],
-  ['Chunking avançado',''],
+  ['Chunking avançado','ia-chunking-avancado'],
   ['Memória de agentes',''],
   ['Planejamento e ReAct',''],
   ['Avaliação de agentes',''],
