@@ -20,7 +20,7 @@ window.TRILHA=[
   ['Garbage collector explicado do zero','java-gc-do-zero'],
   ['Controle de fluxo, loops e operadores','java-controle-fluxo'],
   ['Arrays e Strings básicas','java-arrays-strings'],
-  ['Classes e objetos do zero',''],
+  ['Classes e objetos do zero','java-classes-objetos'],
   ['Encapsulamento, herança e polimorfismo','java-oo-pilares'],
   ['Interfaces e classes abstratas',''],
   ['Entrada e saída no console e em arquivos',''],
