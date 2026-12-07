@@ -3,7 +3,7 @@
 window.TRILHA=[
  ['Java do zero: como a ferramenta funciona','Comece aqui. O que acontece do arquivo .java até o programa rodar: compilação, bytecode, JVM e o básico da linguagem.',[
   ['O que é Java: linguagem, JVM, JDK e JRE','java-o-que-e'],
-  ['Versões do Java, LTS e distribuições do JDK',''],
+  ['Versões do Java, LTS e distribuições do JDK','java-versoes-jdk'],
   ['Do código ao programa: o que é compilar',''],
   ['javac na prática: de .java para .class',''],
   ['O que é bytecode e por que ele existe',''],
