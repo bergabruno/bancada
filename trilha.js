@@ -8,7 +8,7 @@ window.TRILHA=[
   ['javac na prática: de .java para .class','javac-pratica'],
   ['O que é bytecode e por que ele existe','java-bytecode'],
   ['java: como a JVM carrega e executa um programa','java-executar-jvm'],
-  ['Rodar um arquivo sem compilar antes (source launcher)',''],
+  ['Rodar um arquivo sem compilar antes (source launcher)','java-source-launcher'],
   ['jshell: experimentar Java sem projeto',''],
   ['Método main, argumentos e código de saída','java-main-args'],
   ['Pacotes, imports e classpath',''],
