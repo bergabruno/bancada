@@ -397,7 +397,7 @@ window.TRILHA=[
   ['Fundamentos de ML: regressão e classificação','ia-ml-regressao-classificacao'],
   ['Redes neurais e backpropagation',''],
   ['Atenção e Transformers por dentro','ia-atencao-transformers'],
-  ['Governança e IA responsável','']]],
+  ['Governança e IA responsável','ia-governanca']]],
  ['Carreira e prática de engenharia','O lado humano e de processo: decidir, comunicar e liderar.',[
   ['Estimativas e planejamento técnico',''],
   ['RFCs e design docs',''],
