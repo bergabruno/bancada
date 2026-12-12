@@ -385,7 +385,7 @@ window.TRILHA=[
   ['Planejamento e ReAct','ia-planejamento-react'],
   ['Avaliação de agentes','ia-avaliacao-agentes'],
   ['Observabilidade de LLM',''],
-  ['Segurança de agentes: permissões e sandbox',''],
+  ['Segurança de agentes: permissões e sandbox','ia-seguranca-agentes'],
   ['Prompt injection indireta','ia-prompt-injection-indireta'],
   ['Multimodal: imagens e documentos',''],
   ['Extração de documentos e OCR',''],
