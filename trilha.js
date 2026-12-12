@@ -388,7 +388,7 @@ window.TRILHA=[
   ['Segurança de agentes: permissões e sandbox','ia-seguranca-agentes'],
   ['Prompt injection indireta','ia-prompt-injection-indireta'],
   ['Multimodal: imagens e documentos','ia-multimodal'],
-  ['Extração de documentos e OCR',''],
+  ['Extração de documentos e OCR','ia-extracao-ocr'],
   ['Agentes de código e revisão automática',''],
   ['Automação de navegador com agentes','ia-agentes-navegador'],
   ['Roteamento e cascata de modelos','ia-roteamento-cascata'],
