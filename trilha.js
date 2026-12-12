@@ -394,7 +394,7 @@ window.TRILHA=[
   ['Roteamento e cascata de modelos','ia-roteamento-cascata'],
   ['Destilação e modelos pequenos','ia-destilacao'],
   ['Quantização na prática','ia-quantizacao'],
-  ['Fundamentos de ML: regressão e classificação',''],
+  ['Fundamentos de ML: regressão e classificação','ia-ml-regressao-classificacao'],
   ['Redes neurais e backpropagation',''],
   ['Atenção e Transformers por dentro','ia-atencao-transformers'],
   ['Governança e IA responsável','']]],
