@@ -390,7 +390,7 @@ window.TRILHA=[
   ['Multimodal: imagens e documentos','ia-multimodal'],
   ['Extração de documentos e OCR',''],
   ['Agentes de código e revisão automática',''],
-  ['Automação de navegador com agentes',''],
+  ['Automação de navegador com agentes','ia-agentes-navegador'],
   ['Roteamento e cascata de modelos','ia-roteamento-cascata'],
   ['Destilação e modelos pequenos','ia-destilacao'],
   ['Quantização na prática',''],
