@@ -395,7 +395,7 @@ window.TRILHA=[
   ['Destilação e modelos pequenos','ia-destilacao'],
   ['Quantização na prática','ia-quantizacao'],
   ['Fundamentos de ML: regressão e classificação','ia-ml-regressao-classificacao'],
-  ['Redes neurais e backpropagation',''],
+  ['Redes neurais e backpropagation','ia-redes-neurais-backprop'],
   ['Atenção e Transformers por dentro','ia-atencao-transformers'],
   ['Governança e IA responsável','ia-governanca']]],
  ['Carreira e prática de engenharia','O lado humano e de processo: decidir, comunicar e liderar.',[
