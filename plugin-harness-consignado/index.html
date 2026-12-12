@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plugin BU crédito e plugin consig</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151515);--ink:light-dark(#171717,#f1f1f1);--mute:light-dark(#5c5c5c,#a9a9a9);--line:light-dark(#e2e2e2,#2d2d2d);--soft:light-dark(#f4f4f2,#1e1e1e);--red:light-dark(#6d28d9,#b69cff);--base:light-dark(#2f4450,#8fb3c4);--vault:light-dark(#0b6e69,#4fc7bf);--hum:light-dark(#7a6a00,#e0cc5a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);font-size:17px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;color:#fff;white-space:nowrap}
+.t-base{background:var(--base)}.t-trib{background:var(--red)}.t-vault{background:var(--vault)}.t-hum{background:var(--hum);color:light-dark(#fff,#151515)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{border-bottom:6px solid var(--red)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,52px);margin-bottom:16px}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.stack3{display:grid;gap:10px}
+.dev{display:flex;gap:10px;align-items:center;justify-content:center;font-weight:700;padding:12px;border:2px dashed var(--line);border-radius:12px}
+.layer{border-radius:14px;padding:16px 18px;color:#fff}
+.layer b{font-size:20px;display:block;line-height:1.1}
+.layer span{font-size:14px;opacity:.92}
+.layer.trib{background:var(--red)}
+.layer.base{background:var(--base)}
+.port{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.layer.vault{background:var(--vault)}
+.plug{font-size:13px;font-weight:700;text-align:center;color:var(--mute)}
+.plug i{display:block;width:44px;height:16px;margin:4px auto;border:3px solid var(--vault);border-radius:8px}
+.prec{font-size:14px;color:var(--mute);text-align:center}
+@media(max-width:780px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Um plugin base para toda a BU, um plugin enxuto por tribo</h1>
+      <p class="lede">O dev do consig instala três plugins pelo catálogo de plugins. O plugin BU dá o fluxo de engenharia, o plugin <b>consig-</b> acrescenta só o que é da tribo, e o Vault entra por uma porta, sem acoplar.</p>
+      <p class="lede">Cada proposta aceita pelo plugin BU sai do plugin da tribo. Cada proposta recusada fica no <b>consig-</b> como adendo.</p>
+      <p class="note">Rascunho de ideia para um diagrama, com nomes genéricos.</p>
+    </div>
+    <div class="stack3" aria-label="Camadas da estrutura alvo">
+      <div class="dev">Dev do consig no VS Code + Copilot</div>
+      <div class="layer trib"><b>Plugin da tribo · consig-</b><span>perfis de rota, regras de PO/TL, validador G0–G13, ambiente, métricas e logs da lib interna, adaptador do Vault</span></div>
+      <div class="layer base"><b>Plugin BU crédito · base da BU</b><span>roteador, discovery, plano em fatias, execução, revisão, fechamento, audit, contratos agnósticos</span></div>
+      <div class="port">
+        <div class="layer base" style="opacity:.85"><b style="font-size:16px">Porta de conhecimento</b><span>contrato do plugin BU</span></div>
+        <div class="plug"><i></i>adaptador</div>
+        <div class="layer vault"><b style="font-size:16px">Vault do consig</b><span>regras, fonte, estado, vigência</span></div>
+      </div>
+      <div class="prec">Precedência: segurança → plugin BU → consig- → AGENTS.md do repositório → instructions</div>
+    </div>
+  </div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;padding-block:8px}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;padding:10px 12px;border-radius:8px}
+.nav a:hover,.nav a:focus-visible{background:var(--soft);outline:none}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<nav class="nav band" style="padding-block:0" aria-label="Seções">
+  <div class="wrap scroll">
+    <a href="#hoje">Hoje</a><a href="#propostas">Propostas ao plugin BU</a><a href="#alvo">Estrutura alvo</a><a href="#dia">Dia a dia do dev</a>
+  </div>
+</nav>
+
+<style>
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-top:20px}
+.col h3{font-size:22px;padding-bottom:10px;border-bottom:4px solid var(--base);margin-bottom:10px}
+.col.c h3{border-color:var(--red)}
+.col ul{margin:0;padding:0;list-style:none}
+.col li{padding:9px 0;border-bottom:1px solid var(--line)}
+.col li small{display:block;color:var(--mute);font-size:14px}
+@media(max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="hoje">
+  <div class="wrap">
+    <h2>Hoje o plugin BU cobre o fluxo genérico, mas nenhum bloco do SDLC do consig inteiro</h2>
+    <p class="lede">Entrada, construção, verificação e fechamento estão todos parciais. As lacunas vêm do que é regra da tribo ou do que o plugin BU ainda não deixa plugar.</p>
+    <div class="cols">
+      <div class="col">
+        <h3>O que o plugin BU já faz bem</h3>
+        <ul id="baseHoje"></ul>
+      </div>
+      <div class="col c">
+        <h3>O que só o harness do consig faz</h3>
+        <ul id="tribHoje"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#propostas{background:var(--soft)}
+.props{display:grid;gap:10px;margin-top:20px}
+.prop{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;background:var(--bg);border-radius:12px;padding:14px 16px}
+.prop .n{font-size:28px;font-weight:700;color:var(--red);line-height:1}
+.prop h3{font-size:18px;margin-bottom:4px}
+.prop p{font-size:15px;color:var(--mute);margin:0}
+.prop .b{font-size:14px}
+.prop .b div{margin-bottom:4px}
+@media(max-width:720px){.prop{grid-template-columns:36px minmax(0,1fr)}.prop .b{grid-column:2}}
+</style>
+<section class="band" id="propostas">
+  <div class="wrap">
+    <h2>Dez propostas, todas valendo para qualquer tribo e qualquer stack</h2>
+    <p class="lede">Teste de cada uma: uma tribo de cartões ou de imobiliário, com outra stack, usaria sem mudar nada? Se só um parâmetro muda, a proposta é o ponto de extensão.</p>
+    <div class="props" id="props"></div>
+  </div>
+</section>
+
+<style>
+.toggle{display:inline-flex;border:2px solid var(--ink);border-radius:999px;padding:3px;margin:14px 0 8px}
+.toggle button{font:inherit;font-weight:700;font-size:15px;border:0;background:none;color:var(--ink);padding:9px 18px;border-radius:999px;cursor:pointer;min-height:44px}
+.toggle button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.toggle button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.sum{display:flex;flex-wrap:wrap;gap:18px;margin:10px 0 18px}
+.sum div{font-size:15px;color:var(--mute)}
+.sum b{display:block;font-size:40px;line-height:1;color:var(--ink)}
+.sum div:first-child b{color:var(--red)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:500}
+td small{color:var(--mute);font-size:14px;display:block}
+@media(max-width:600px){table{font-size:14px}}
+</style>
+<section class="band" id="alvo">
+  <div class="wrap">
+    <h2>Se o plugin BU aceitar, o plugin da tribo fica só com o que é do consig</h2>
+    <p class="lede">Compare onde cada capacidade mora hoje e no cenário em que as propostas são aceitas.</p>
+    <div class="toggle" role="group" aria-label="Cenário">
+      <button id="bHoje" type="button" aria-pressed="false">Hoje</button>
+      <button id="bAlvo" type="button" aria-pressed="true">Alvo, com propostas aceitas</button>
+    </div>
+    <div class="sum" id="sum"></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Capacidade</th><th>Onde mora</th><th>O que a tribo fornece</th></tr></thead>
+        <tbody id="cap"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+#dia{background:var(--soft)}
+.onb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 26px}
+.onb div{background:var(--bg);border-radius:12px;padding:14px}
+.onb b{display:block;font-size:17px;margin-bottom:4px}
+.onb span{font-size:14px;color:var(--mute)}
+.routes{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+.routes button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.routes button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}
+.routes button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.rdesc{color:var(--mute);margin-bottom:16px}
+.flow{list-style:none;margin:0;padding:0;counter-reset:s}
+.flow li{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:0 0 16px}
+.flow li::before{counter-increment:s;content:counter(s);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--ink);color:var(--bg)}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:16px;top:36px;bottom:0;width:2px;background:var(--line)}
+.flow .s{background:var(--bg);border-radius:12px;padding:12px 14px}
+.flow .s h3{font-size:17px;margin-bottom:4px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow .s p{font-size:15px;color:var(--mute);margin:0}
+.flow .chg{font-size:14px;margin-top:6px;color:var(--ink)}
+@media(max-width:780px){.onb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="dia">
+  <div class="wrap">
+    <h2>O dia a dia do dev novo: instala uma vez, depois só escolhe a rota</h2>
+    <div class="onb">
+      <div><b>1. Instala</b><span>Plugin BU, plugin consig- e Vault pelo catálogo de plugins. Enquanto o plugin do Vault não sai, o adaptador lê o repositório Git.</span></div>
+      <div><b>2. Configura</b><span>Caminho ou plugin do Vault e o perfil do repositório no AGENTS.md (serviço, biblioteca, script, docs, infra).</span></div>
+      <div><b>3. Pré-demanda</b><span>Ao abrir uma demanda, os três são atualizados sozinhos. Se falhar, para com código 5.</span></div>
+      <div><b>4. /demanda</b><span>Descreve o pedido. O roteador escolhe a rota; o Jira só é pedido quando houver mudança em serviço.</span></div>
+    </div>
+    <div class="toggle" role="group" aria-label="Cenário do fluxo">
+      <button id="fHoje" type="button" aria-pressed="false">Hoje</button>
+      <button id="fAlvo" type="button" aria-pressed="true">Alvo</button>
+    </div>
+    <div class="routes" role="group" aria-label="Rota" id="routes"></div>
+    <p class="rdesc" id="rdesc"></p>
+    <ol class="flow" id="flow"></ol>
+    <p class="note">Deploy e gestão de mudança continuam manuais e fora do fluxo. Nenhuma demanda real roda até o guard do harness ser promovido (G5).</p>
+  </div>
+</section>
+
+<script>
+{
+const T={base:['t-base','BU crédito'],trib:['t-trib','consig-'],vault:['t-vault','Vault'],hum:['t-hum','Humano']};
+const tag=k=>`<span class="tag ${T[k][0]}">${T[k][1]}</span>`;
+const $=id=>document.getElementById(id);
+
+$('baseHoje').innerHTML=[
+['Discovery de dor e ticket','com o grill dele, até cinco perguntas por rodada'],
+['Plano em fatias','base-plan'],
+['Execução por fatia','base-implement, um chat por fase; aceita executor externo opt-in'],
+['Revisão isolada de código','base-review e base-gf'],
+['Fechamento','arquivo da demanda, descrição de PR, extração de lições'],
+['Execução fora do git','pasta .base/'],
+['Audit de skills e agentes','auditar.mjs: nomes, description, tamanho, hooks']
+].map(([a,b])=>`<li>${a}<small>${b}</small></li>`).join('');
+
+$('tribHoje').innerHTML=[
+['/demanda com quatro rotas','Consulta, Express, Padrão, Completo; Jira só quando muda serviço'],
+['Porta do Vault','fonte, estado, vigência e commit; adaptador de repositório'],
+['Discovery de PO e TL','regras do consig, métricas definidas no discovery'],
+['Validador independente','por fatia e final, gates G0–G13, memória curta'],
+['Validação de ambiente','API em dev e homologação; Dynatrace quando o MCP chegar'],
+['Métricas e logs','lib interna e docs/metricas.md'],
+['DoR e DoD por perfil','serviço, biblioteca, script, docs, infra'],
+['Gatilho do Vault','proposta só com a demanda em produção e validada pela PO']
+].map(([a,b])=>`<li>${a}<small>${b}</small></li>`).join('');
+
+const P=[
+['Roteador de entrada por perfil de demanda','Cada tribo declara as rotas e quando o ticket é obrigatório.','/demanda vira só o perfil de rotas do consig','/demanda continua inteiro no consig-'],
+['Contrato de conhecimento','Porta com fonte, versão, estado, vigência e indisponibilidade; cada tribo pluga o seu Vault.','consig- mantém só o adaptador','porta própria no consig- (opção C)'],
+['Verificação plugável por fatia e ambiente','A tribo pluga testes, ambiente e observabilidade, sem sucesso silencioso.','validador e env-validator viram plugins de verificação','validadores seguem como agentes consig-'],
+['DoR e DoD configuráveis','Critérios de entrada e saída por tipo de repositório ou demanda.','consig- só declara os perfis','checagem de perfil fica no consig-'],
+['Modo autônomo de várias fatias','Opcional: despacha todas as fatias, valida cada uma e para no gate humano.','orquestrador do consig sai','orquestrador consig- substitui esse ponto'],
+['Contrato de resultado único','RESULT: e códigos 0–6 em scripts e agentes, falha fechada.','tudo fala a mesma língua','consig- converte na borda'],
+['Skill determinística como padrão','O script faz o mecânico e a IA só julga: menos tokens.','skills consig- ficam menores','padrão vale só no consig-'],
+['Gatilho de publicação de conhecimento','Cada tribo define quando o conhecimento é publicado e quem aprova.','regra do Vault vira configuração','gatilho fica no consig-'],
+['Template e check de AGENTS.md','Para o repositório de serviço, sem empacotar o arquivo.','AGENTS.md v2 vira o padrão da BU','check fica no consig-'],
+['Cadência do grill e diagrama verificável','Uma pergunta por vez como opção; JSON de diagrama que vira Mermaid com evidência.','consig-grill some; archify vira skill da BU','consig-archify fica no consig-']
+];
+$('props').innerHTML=P.map((p,i)=>`<div class="prop"><div class="n">${i+1}</div><div><h3>${p[0]}</h3><p>${p[1]}</p></div><div class="b"><div><b>Se aceita:</b> ${p[2]}</div><div><b>Se recusada:</b> ${p[3]}</div></div></div>`).join('');
+
+const C=[
+['Roteador de entrada','trib','base','perfil de rotas do consig'],
+['Discovery de dor e ticket','base','base','perguntas de PO e TL do consig'],
+['Sabatina (grill)','trib','base','cadência de uma pergunta por vez'],
+['Consulta de regras','trib','base','adaptador do Vault (repositório hoje, plugin depois)'],
+['Regras de negócio','vault','vault','todas; nenhuma fora do Vault'],
+['Spec e aprovação','trib','base','frontmatter e Safety Gate do consig'],
+['Plano em fatias','base','base','fatia final de instrumentação'],
+['DoR e DoD','trib','base','perfis: serviço, biblioteca, script, docs, infra'],
+['Execução de várias fatias','trib','base','nada'],
+['Revisão de código','base','base','code-review-consig'],
+['Validação independente G0–G13','trib','trib','validador plugado na verificação do plugin BU'],
+['API e ambiente','trib','trib','env-validator, cURL, Dynatrace'],
+['Métricas e logs','trib','trib','lib interna e docs/metricas.md'],
+['Diagrama verificável','trib','base','nada'],
+['Fechamento e PR','base','base','README e AGENTS.md atualizados'],
+['Proposta ao Vault','trib','base','gatilho: produção e PO'],
+['Lições da demanda','trib','base','destino das lições do consig'],
+['Audit de skills e agentes','base','base','limites mais rígidos, opcionais']
+];
+let scen='alvo';
+function drawCap(){
+  const k=scen==='alvo'?2:1;
+  $('cap').innerHTML=C.map(c=>`<tr><td>${c[0]}</td><td>${tag(c[k])}</td><td>${scen==='alvo'?c[3]:(c[1]==='trib'?'implementação inteira':'—')}</td></tr>`).join('');
+  const n=x=>C.filter(c=>c[k]===x).length;
+  $('sum').innerHTML=`<div><b>${n('trib')}</b>capacidades inteiras no consig-</div><div><b>${n('base')}</b>no plugin BU</div><div><b>${n('vault')}</b>no Vault</div>`;
+  $('bHoje').setAttribute('aria-pressed',scen==='hoje');$('bAlvo').setAttribute('aria-pressed',scen==='alvo');
+}
+$('bHoje').onclick=()=>{scen='hoje';drawCap()};$('bAlvo').onclick=()=>{scen='alvo';drawCap()};
+
+const S={
+pre:['Pré-demanda','trib','base','Atualiza o plugin BU, consig- e Vault antes de começar.','O init do plugin BU atualiza; o consig- só confere o Vault.'],
+rot:['/demanda classifica a rota','trib','base','O roteador escolhe a rota pelo pedido.','Roteador do plugin BU com o perfil de rotas do consig.'],
+vq:['Consulta ao Vault','trib','vault','Resposta com fonte, estado, vigência e commit. Sem fonte, para.','Contrato do plugin BU, adaptador do consig.'],
+jira:['Pede o Jira','hum','hum','Só agora, porque vai criar branch e docs/ai/<JIRA>/.',''],
+grillc:['Sabatina curta','trib','base','Até 5 perguntas, uma por vez, com resposta recomendada.','grill do plugin BU com cadência de uma pergunta.'],
+disc:['Discovery de PO e TL','trib','base','Consulta o Vault, sabatina, define as métricas.','Discovery do plugin BU; regras de PO e TL vêm do consig-.'],
+spec:['Spec e aprovação','trib','hum','Spec com frontmatter; o dev ou a PO aprova. Gate obrigatório.','Gate humano do plugin BU; frontmatter do consig.'],
+arch:['Impacto de arquitetura','trib','base','Diagrama verificável: cada nó com evidência no código.','Skill de diagrama da BU.'],
+plan1:['Plano de 1 ou 2 fatias','base','base','Plano curto, sem spec formal.',''],
+plan:['Plano em fatias','base','base','Fatias com skills por tarefa e a fatia final de instrumentação.','DoR e DoD do perfil do repositório.'],
+impl:['Implementação de todas as fatias','trib','base','O orquestrador despacha um executor por fatia.','Modo autônomo do plugin BU; o modelo é escolhido na hora.'],
+val:['Validação independente por fatia','trib','trib','Validador de memória curta roda o build e confere plano e aceite.','Plugado na verificação do plugin BU.'],
+env:['Testes de API em dev ou homologação','trib','trib','cURL e coleção; Dynatrace quando o MCP chegar. Nunca produção.',''],
+fin:['Validação final','trib','trib','Confere o plano inteiro e os gates G0–G13.',''],
+pr:['PR, README e AGENTS.md','base','base','Descrição de PR e documentação atualizada.','Check de AGENTS.md da BU.'],
+dep:['Merge e deploy','hum','hum','Manual, fora do fluxo.',''],
+vp:['Proposta ao Vault','trib','base','Só com a demanda em produção; a PO valida o PR no Vault.','Gatilho configurado pelo consig.'],
+les:['Lição da demanda','trib','base','O que aprendeu vira lição para o próximo.','Lições do plugin BU com destino do consig.']
+};
+const R={
+consulta:['Consulta','Pergunta sobre regra ou sistema. Não cria branch nem muda código.',['pre','rot','vq']],
+express:['Express','Mudança pequena e de baixo risco.',['pre','rot','jira','grillc','plan1','impl','val','pr','dep']],
+padrao:['Padrão','Demanda normal de serviço, com spec aprovada.',['pre','rot','jira','disc','spec','plan','impl','val','env','fin','pr','dep','vp','les']],
+completo:['Completo','Alteração de regra ou de arquitetura. Isenção de RN não vale aqui.',['pre','rot','jira','disc','spec','arch','plan','impl','val','env','fin','pr','dep','vp','les']]
+};
+let route='padrao',fs='alvo';
+$('routes').innerHTML=Object.entries(R).map(([k,v])=>`<button type="button" id="r-${k}" data-r="${k}">${v[0]}</button>`).join('');
+function drawFlow(){
+  const r=R[route];
+  $('rdesc').textContent=r[1];
+  $('flow').innerHTML=r[2].map(id=>{const s=S[id];const who=fs==='alvo'?s[2]:s[1];const chg=fs==='alvo'&&s[4]?`<div class="chg">${s[4]}</div>`:'';return `<li><div class="s"><h3>${s[0]} ${tag(who)}</h3><p>${s[3]}</p>${chg}</div></li>`}).join('');
+  for(const b of document.querySelectorAll('#routes button'))b.setAttribute('aria-pressed',b.dataset.r===route);
+  $('fHoje').setAttribute('aria-pressed',fs==='hoje');$('fAlvo').setAttribute('aria-pressed',fs==='alvo');
+}
+$('routes').onclick=e=>{const b=e.target.closest('button');if(b){route=b.dataset.r;drawFlow()}};
+$('fHoje').onclick=()=>{fs='hoje';drawFlow()};$('fAlvo').onclick=()=>{fs='alvo';drawFlow()};
+drawCap();drawFlow();
+}
+</script>
+</body>
+</html>
