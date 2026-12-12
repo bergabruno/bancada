@@ -382,7 +382,7 @@ window.TRILHA=[
   ['Bancos vetoriais: pgvector e alternativas','ia-bancos-vetoriais'],
   ['Chunking avançado','ia-chunking-avancado'],
   ['Memória de agentes','ia-memoria-agentes'],
-  ['Planejamento e ReAct',''],
+  ['Planejamento e ReAct','ia-planejamento-react'],
   ['Avaliação de agentes','ia-avaliacao-agentes'],
   ['Observabilidade de LLM',''],
   ['Segurança de agentes: permissões e sandbox',''],
