@@ -391,7 +391,7 @@ window.TRILHA=[
   ['Extração de documentos e OCR',''],
   ['Agentes de código e revisão automática',''],
   ['Automação de navegador com agentes',''],
-  ['Roteamento e cascata de modelos',''],
+  ['Roteamento e cascata de modelos','ia-roteamento-cascata'],
   ['Destilação e modelos pequenos',''],
   ['Quantização na prática',''],
   ['Fundamentos de ML: regressão e classificação',''],
