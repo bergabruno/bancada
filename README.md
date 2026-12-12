@@ -26,7 +26,7 @@ logo depois de o tutor dar a resposta, e há revisões surpresa. O progresso fic
 
 ## Trilha
 
-389 labs planejados em 19 módulos, 107 já prontos. Siga na ordem: cada lab usa o que veio antes.
+389 labs planejados em 19 módulos, 108 já prontos. Siga na ordem: cada lab usa o que veio antes.
 Uns 30 minutos por dia. A lista completa, com os que estão em breve, fica na [página da trilha](https://bergabruno.github.io/bancada/).
 
 Dentro de um lab, o topo tem **⌂** (volta para a trilha) e **‹ ›** (lab anterior e próximo, na ordem da trilha).
@@ -253,8 +253,9 @@ Do modelo por dentro ao conhecimento (RAG, wiki), depois agentes, operação e t
 - [Roteamento e cascata de modelos](https://bergabruno.github.io/bancada/labs/ia-roteamento-cascata/)
 - [Destilação e modelos pequenos](https://bergabruno.github.io/bancada/labs/ia-destilacao/)
 - [Quantização na prática](https://bergabruno.github.io/bancada/labs/ia-quantizacao/)
+- [Atenção e Transformers por dentro](https://bergabruno.github.io/bancada/labs/ia-atencao-transformers/)
 
-_38 pronto(s) · 4 em breve._
+_39 pronto(s) · 3 em breve._
 
 ### Carreira e prática de engenharia
 

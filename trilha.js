@@ -396,7 +396,7 @@ window.TRILHA=[
   ['Quantização na prática','ia-quantizacao'],
   ['Fundamentos de ML: regressão e classificação',''],
   ['Redes neurais e backpropagation',''],
-  ['Atenção e Transformers por dentro',''],
+  ['Atenção e Transformers por dentro','ia-atencao-transformers'],
   ['Governança e IA responsável','']]],
  ['Carreira e prática de engenharia','O lado humano e de processo: decidir, comunicar e liderar.',[
   ['Estimativas e planejamento técnico',''],
