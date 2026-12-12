@@ -392,7 +392,7 @@ window.TRILHA=[
   ['Agentes de código e revisão automática',''],
   ['Automação de navegador com agentes',''],
   ['Roteamento e cascata de modelos','ia-roteamento-cascata'],
-  ['Destilação e modelos pequenos',''],
+  ['Destilação e modelos pequenos','ia-destilacao'],
   ['Quantização na prática',''],
   ['Fundamentos de ML: regressão e classificação',''],
   ['Redes neurais e backpropagation',''],
