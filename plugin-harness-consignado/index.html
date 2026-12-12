@@ -8,306 +8,600 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#151515);--ink:light-dark(#171717,#f1f1f1);--mute:light-dark(#5c5c5c,#a9a9a9);--line:light-dark(#e2e2e2,#2d2d2d);--soft:light-dark(#f4f4f2,#1e1e1e);--red:light-dark(#6d28d9,#b69cff);--base:light-dark(#2f4450,#8fb3c4);--vault:light-dark(#0b6e69,#4fc7bf);--hum:light-dark(#7a6a00,#e0cc5a)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151515);--ink:light-dark(#171717,#f1f1f1);--mute:light-dark(#555,#aaa);--line:light-dark(#e2e2e2,#2e2e2e);--soft:light-dark(#f4f4f2,#1e1e1e);--red:light-dark(#6d28d9,#b69cff);--base:light-dark(#2f4450,#8fb3c4);--stack:light-dark(#5b4a8a,#b3a3e6);--vault:light-dark(#0b6e69,#4fc7bf);--hum:light-dark(#7a6a00,#e0cc5a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:700;line-height:1.08;margin:0}
 h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}
-p{margin:0 0 12px;max-width:68ch}
-.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+h3{font-size:20px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:72ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.alt{background:var(--soft)}
 .wrap{max-width:1240px;margin:0 auto}
 .lede{color:var(--mute);font-size:17px}
+.note{font-size:13px;color:var(--mute)}
 .tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;color:#fff;white-space:nowrap}
-.t-base{background:var(--base)}.t-trib{background:var(--red)}.t-vault{background:var(--vault)}.t-hum{background:var(--hum);color:light-dark(#fff,#151515)}
+.t-base{background:var(--base)}.t-trib{background:var(--red)}.t-vault{background:var(--vault)}.t-stack{background:var(--stack)}.t-hum{background:var(--hum);color:light-dark(#fff,#151515)}
 .scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:8px 0 4px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:500}
+td small{color:var(--mute);font-size:14px;display:block}
+code{font-size:14px;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.alt code{background:var(--bg)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.alt .card{border-color:transparent}
+.card b{display:block;font-size:17px;margin-bottom:4px}
+.card span{font-size:15px;color:var(--mute)}
+.big{font-size:clamp(34px,4vw,46px);font-weight:700;line-height:1;display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 </style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
 <style>
 .hero{border-bottom:6px solid var(--red)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(34px,4.6vw,52px);margin-bottom:16px}
-.note{font-size:13px;color:var(--mute);margin-top:14px}
-.stack3{display:grid;gap:10px}
-.dev{display:flex;gap:10px;align-items:center;justify-content:center;font-weight:700;padding:12px;border:2px dashed var(--line);border-radius:12px}
-.layer{border-radius:14px;padding:16px 18px;color:#fff}
-.layer b{font-size:20px;display:block;line-height:1.1}
-.layer span{font-size:14px;opacity:.92}
-.layer.trib{background:var(--red)}
-.layer.base{background:var(--base)}
-.port{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
-.layer.vault{background:var(--vault)}
+.layers{display:grid;gap:8px}
+.dev{text-align:center;font-weight:700;padding:11px;border:2px dashed var(--line);border-radius:12px}
+.ly{border-radius:14px;padding:13px 16px;color:#fff}
+.ly b{font-size:18px;display:block;line-height:1.15}
+.ly span{font-size:14px;opacity:.93}
+.l-trib{background:var(--red)}.l-stack{background:var(--stack)}.l-base{background:var(--base)}.l-vault{background:var(--vault)}
+.port{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
 .plug{font-size:13px;font-weight:700;text-align:center;color:var(--mute)}
-.plug i{display:block;width:44px;height:16px;margin:4px auto;border:3px solid var(--vault);border-radius:8px}
+.plug i{display:block;width:40px;height:14px;margin:4px auto;border:3px solid var(--vault);border-radius:8px}
 .prec{font-size:14px;color:var(--mute);text-align:center}
-@media(max-width:780px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="band hero">
   <div class="wrap">
     <div>
-      <h1>Um plugin base para toda a BU, um plugin enxuto por tribo</h1>
-      <p class="lede">O dev do consig instala três plugins pelo catálogo de plugins. O plugin BU dá o fluxo de engenharia, o plugin <b>consig-</b> acrescenta só o que é da tribo, e o Vault entra por uma porta, sem acoplar.</p>
-      <p class="lede">Cada proposta aceita pelo plugin BU sai do plugin da tribo. Cada proposta recusada fica no <b>consig-</b> como adendo.</p>
-      <p class="note">Rascunho de ideia para um diagrama, com nomes genéricos.</p>
+      <h1>Um plugin BU que atenda a BU de crédito inteira, e um plugin enxuto por tribo</h1>
+      <p class="lede">O consig comparou o Plugin BU crédito com o harness que usa hoje. A decisão é adotar o plugin BU como padrão. Para isso funcionar em um SDLC completo, do ticket à produção, trazemos propostas que servem a todas as tribos e uma divisão clara do que fica no plugin BU e do que fica na tribo.</p>
+      <p class="lede">Cada proposta aceita sai do plugin do consig. Cada proposta recusada fica nele como adendo, sem travar ninguém.</p>
+      <p class="note">Base: repositório do plugin BU e o harness local do consig, analisados em 12/12/2026 só por leitura. Conteúdo gerado com IA e revisado pelo responsável; nenhuma proposta foi aprovada ainda.</p>
     </div>
-    <div class="stack3" aria-label="Camadas da estrutura alvo">
-      <div class="dev">Dev do consig no VS Code + Copilot</div>
-      <div class="layer trib"><b>Plugin da tribo · consig-</b><span>perfis de rota, regras de PO/TL, validador G0–G13, ambiente, métricas e logs da lib interna, adaptador do Vault</span></div>
-      <div class="layer base"><b>Plugin BU crédito · base da BU</b><span>roteador, discovery, plano em fatias, execução, revisão, fechamento, audit, contratos agnósticos</span></div>
+    <div class="layers" aria-label="Camadas da estrutura proposta">
+      <div class="dev">Dev da tribo no VS Code + Copilot</div>
+      <div class="ly l-trib"><b>Plugin da tribo · consig-</b><span>perfis de rota, gates e validação da tribo, ambiente, métricas e logs, padrões de código, adaptador do Vault</span></div>
+      <div class="ly l-stack"><b>Pacotes de stack da BU · opcionais</b><span>Java/Spring, mensageria, bancos, testes, segurança: proposta nova</span></div>
+      <div class="ly l-base"><b>Plugin BU crédito · base agnóstica da BU</b><span>entrada, discovery, plano, fatias, revisão, fechamento, conhecimento, audit, contratos</span></div>
       <div class="port">
-        <div class="layer base" style="opacity:.85"><b style="font-size:16px">Porta de conhecimento</b><span>contrato do plugin BU</span></div>
+        <div class="ly l-base" style="opacity:.85"><b style="font-size:15px">Porta de conhecimento</b><span>contrato do plugin BU</span></div>
         <div class="plug"><i></i>adaptador</div>
-        <div class="layer vault"><b style="font-size:16px">Vault do consig</b><span>regras, fonte, estado, vigência</span></div>
+        <div class="ly l-vault"><b style="font-size:15px">Vault da tribo</b><span>notas + skill leitora</span></div>
       </div>
-      <div class="prec">Precedência: segurança → plugin BU → consig- → AGENTS.md do repositório → instructions</div>
+      <div class="prec">Precedência: segurança → plugin BU → pacotes de stack → consig- → AGENTS.md do repositório → instructions</div>
     </div>
   </div>
 </header>
 
 <style>
-.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;gap:6px;padding-block:8px}
-.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;padding:10px 12px;border-radius:8px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+.nav .wrap{display:flex;gap:4px;padding-block:6px}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;padding:10px 11px;border-radius:8px;font-size:15px}
 .nav a:hover,.nav a:focus-visible{background:var(--soft);outline:none}
 @media(max-width:900px){.nav{position:static}}
 </style>
-<nav class="nav band" style="padding-block:0" aria-label="Seções">
+<nav class="nav" aria-label="Seções">
   <div class="wrap scroll">
-    <a href="#hoje">Hoje</a><a href="#propostas">Propostas ao plugin BU</a><a href="#alvo">Estrutura alvo</a><a href="#dia">Dia a dia do dev</a>
+    <a href="#contexto">Contexto</a><a href="#base">O plugin BU hoje</a><a href="#harness">O harness hoje</a><a href="#gates">G0–G13</a><a href="#cobertura">Cobertura</a><a href="#propostas">Propostas</a><a href="#vault">Porta do Vault</a><a href="#divisao">Divisão</a><a href="#entrada">/demanda × plugin BU</a><a href="#dia">Dia a dia</a><a href="#cenarios">Cenários</a><a href="#casa">Dever de casa</a><a href="#perguntas">Perguntas</a><a href="#glossario">Glossário</a>
   </div>
 </nav>
 
-<style>
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-top:20px}
-.col h3{font-size:22px;padding-bottom:10px;border-bottom:4px solid var(--base);margin-bottom:10px}
-.col.c h3{border-color:var(--red)}
-.col ul{margin:0;padding:0;list-style:none}
-.col li{padding:9px 0;border-bottom:1px solid var(--line)}
-.col li small{display:block;color:var(--mute);font-size:14px}
-@media(max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="hoje">
+<section class="band" id="contexto">
   <div class="wrap">
-    <h2>Hoje o plugin BU cobre o fluxo genérico, mas nenhum bloco do SDLC do consig inteiro</h2>
-    <p class="lede">Entrada, construção, verificação e fechamento estão todos parciais. As lacunas vêm do que é regra da tribo ou do que o plugin BU ainda não deixa plugar.</p>
-    <div class="cols">
-      <div class="col">
-        <h3>O que o plugin BU já faz bem</h3>
-        <ul id="baseHoje"></ul>
-      </div>
-      <div class="col c">
-        <h3>O que só o harness do consig faz</h3>
-        <ul id="tribHoje"></ul>
-      </div>
+    <h2>Por que estamos aqui: queremos usar o plugin BU, e não manter um fluxo paralelo</h2>
+    <p class="lede">O consig montou um harness próprio no Copilot para levar demandas do Jira à produção em cerca de 20 repositórios. Ele funciona, mas duplica parte do que o plugin BU já oferece. A proposta é inverter: o plugin BU como padrão, e a tribo acrescentando só o que é dela.</p>
+    <div class="cards">
+      <div class="card"><span class="big">25</span><b>entradas do plugin BU</b><span>comandos e skills, de bu-init a bu-vault-publish</span></div>
+      <div class="card"><span class="big">10</span><b>agentes do plugin BU</b><span>do base ao base-vault-revisor</span></div>
+      <div class="card"><span class="big">10 → 6</span><b>agentes do harness</b><span>4 viram plugin BU; ficam orquestrador, dois validadores, validador de ambiente, executor até prova e advisor</span></div>
+      <div class="card"><span class="big">46 → 16</span><b>skills no plugin da tribo</b><span>16 de stack vão para um pacote da BU e 14 ficam compartilhadas até haver equivalente</span></div>
+      <div class="card"><span class="big">0 · 13</span><b>graves · avisos no audit</b><span>auditar.mjs do plugin BU sobre 50 arquivos do harness</span></div>
+      <div class="card"><span class="big">4 de 4</span><b>blocos do SDLC parciais</b><span>entrada, construção, verificação e fechamento</span></div>
     </div>
+    <h3>Como a análise foi feita</h3>
+    <p>Leitura estática do repositório do plugin BU (versão estável) e do harness local. Nada foi instalado, atualizado, inicializado ou publicado. Leitura estática não prova comportamento em execução: onde algo não foi encontrado, o texto diz "não encontrado".</p>
+  </div>
+</section>
+
+<section class="band alt" id="base">
+  <div class="wrap">
+    <h2>O plugin BU hoje já cobre o fluxo genérico de engenharia</h2>
+    <p class="lede">Discovery, plano com spec e aprovação humana, várias fatias inclusive em paralelo, revisão isolada, QA, fechamento e um ciclo de conhecimento com o Vault. Mecânico em script, julgamento na IA, decisão no humano.</p>
+    <h3>As 25 entradas</h3>
+    <div class="scroll"><table class="stack"><thead><tr><th>Entrada</th><th>O que faz</th><th>Grupo</th></tr></thead><tbody id="baseCmds"></tbody></table></div>
+    <h3>Os 10 agentes</h3>
+    <div class="scroll"><table class="stack"><thead><tr><th>Agente</th><th>Fase</th></tr></thead><tbody id="baseAg"></tbody></table></div>
+    <p class="note">Requisitos para o dev: VS Code com Copilot ou o app do Copilot, Node LTS 22 ou 24 no PATH, catálogo de plugins, repositório Git na raiz e Git Bash. Node abaixo de 22 é recusado no init.</p>
   </div>
 </section>
 
 <style>
-#propostas{background:var(--soft)}
-.props{display:grid;gap:10px;margin-top:20px}
-.prop{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;background:var(--bg);border-radius:12px;padding:14px 16px}
-.prop .n{font-size:28px;font-weight:700;color:var(--red);line-height:1}
-.prop h3{font-size:18px;margin-bottom:4px}
-.prop p{font-size:15px;color:var(--mute);margin:0}
-.prop .b{font-size:14px}
-.prop .b div{margin-bottom:4px}
-@media(max-width:720px){.prop{grid-template-columns:36px minmax(0,1fr)}.prop .b{grid-column:2}}
+.routes4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.r4{background:var(--bg);border-top:5px solid var(--red);border-radius:10px;padding:14px}
+.alt .r4{background:var(--bg)}
+.r4 b{font-size:19px;display:block}
+.r4 span{font-size:14px;color:var(--mute);display:block;margin-top:4px}
+@media(max-width:820px){.routes4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section class="band" id="propostas">
+<section class="band" id="harness">
   <div class="wrap">
-    <h2>Dez propostas, todas valendo para qualquer tribo e qualquer stack</h2>
-    <p class="lede">Teste de cada uma: uma tribo de cartões ou de imobiliário, com outra stack, usaria sem mudar nada? Se só um parâmetro muda, a proposta é o ponto de extensão.</p>
+    <h2>O harness do consig acrescenta rotas, gates independentes e regras da tribo</h2>
+    <p class="lede">A entrada é o <code>/demanda</code>. Ele classifica o pedido em quatro rotas por risco, sinais e metadados do Jira; na dúvida, escolhe Padrão e pede confirmação humana.</p>
+    <div class="routes4" id="r4"></div>
+    <h3>Os 10 agentes e o destino proposto</h3>
+    <div class="scroll"><table class="stack"><thead><tr><th>Agente local</th><th>Responsabilidade</th><th>Destino</th></tr></thead><tbody id="agMap"></tbody></table></div>
+    <h3>Safety Gate</h3>
+    <p>Roda por script, sem IA, depois da integração de cada onda e antes do validador. Confere worktrees limpas, ordem de integração, conflitos, pasta de execução fora do git, temporários, allowlist de arquivos, build e testes, cobertura de regra de negócio e o gate da spec.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Resultado</th><th>O que acontece</th></tr></thead><tbody>
+      <tr><td>PASS (0)</td><td>Segue para o validador</td></tr>
+      <tr><td>FAIL ou não executado (1)</td><td>Volta para correção</td></tr>
+      <tr><td>BLOCKED (3)</td><td>Para e chama o humano</td></tr>
+    </tbody></table></div>
+    <p>O gate da spec lê o frontmatter: <code>jira</code>, <code>rota</code>, <code>tipo</code>, <code>base</code>, <code>aprovada_por</code> e <code>data</code>, mais a seção de regras de negócio ou a isenção. Códigos: aprovado ou isento 0; ausente ou divergente 1; não verificado ou aprovação pendente 3; Vault não configurado 5; entrada inválida 6.</p>
+  </div>
+</section>
+
+<section class="band alt" id="gates">
+  <div class="wrap">
+    <h2>G0 a G13: os 14 portões que uma entrega precisa passar</h2>
+    <p class="lede">O executor roda os gates declarados para a fatia. O validador, que não lê o relato do executor, confere todos no fim ou na tarefa única. G0, G1, G2, G3, G12 e G13 são sempre obrigatórios; os outros entram conforme o escopo. Um FAIL, ou um gate obrigatório sem execução, impede a aprovação.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Gate</th><th>O que verifica</th><th>Quando</th><th>Como executa</th><th>Se reprova</th></tr></thead><tbody id="gt"></tbody></table></div>
+    <p class="note">G5 a G11 ainda dependem de revisão, sem script próprio. Esse é um dos motivos da proposta de skills determinísticas. Não confundir o gate G5 (arquitetura) com o item G5 do backlog do harness (promoção do guard).</p>
+  </div>
+</section>
+
+<style>
+.cov{display:grid;gap:10px;margin-top:14px}
+.cv{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.cv h3{margin:0;font-size:19px}
+.cv .st{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--red)}
+.cv div{font-size:15px}
+.cv div b{display:block;font-size:14px;color:var(--mute);font-weight:500}
+@media(max-width:760px){.cv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="cobertura">
+  <div class="wrap">
+    <h2>Nenhum bloco do SDLC está completo para uma tribo com regras próprias</h2>
+    <p class="lede">O plugin BU cobre bem o genérico. As lacunas aparecem onde cada tribo precisa plugar a sua regra, e hoje não existe ponto de extensão para isso.</p>
+    <div class="cov" id="cov"></div>
+  </div>
+</section>
+
+<style>
+.props{display:grid;gap:12px;margin-top:16px}
+.pr{background:var(--bg);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px}
+.pr .n{font-size:30px;font-weight:700;color:var(--red);line-height:1}
+.pr h3{margin:0 0 6px;font-size:20px}
+.pr .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;font-size:15px}
+.pr .g div b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.pr .pri{font-size:13px;font-weight:700;margin-left:8px;color:var(--mute)}
+@media(max-width:720px){.pr{grid-template-columns:minmax(0,1fr)}.pr .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="propostas">
+  <div class="wrap">
+    <h2>Onze propostas, todas valendo para qualquer tribo e qualquer stack</h2>
+    <p class="lede">Teste aplicado a cada uma: uma tribo de cartões ou de imobiliário, com outra stack, usaria sem mudar nada? Se só um parâmetro muda, a proposta é o ponto de extensão, não a regra.</p>
     <div class="props" id="props"></div>
   </div>
 </section>
 
 <style>
-.toggle{display:inline-flex;border:2px solid var(--ink);border-radius:999px;padding:3px;margin:14px 0 8px}
-.toggle button{font:inherit;font-weight:700;font-size:15px;border:0;background:none;color:var(--ink);padding:9px 18px;border-radius:999px;cursor:pointer;min-height:44px}
-.toggle button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.toggle button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.sum{display:flex;flex-wrap:wrap;gap:18px;margin:10px 0 18px}
-.sum div{font-size:15px;color:var(--mute)}
-.sum b{display:block;font-size:40px;line-height:1;color:var(--ink)}
-.sum div:first-child b{color:var(--red)}
-table{border-collapse:collapse;width:100%}
-th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:14px;color:var(--mute);font-weight:500}
-td small{color:var(--mute);font-size:14px;display:block}
-@media(max-width:600px){table{font-size:14px}}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.vs .card h3{margin:0 0 8px}
+.vs ul{margin:0;padding-left:18px}
+.vs li{margin-bottom:6px}
+.steps5{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+.steps5 li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;margin-bottom:8px}
+.steps5 li::before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--vault);color:#fff;display:grid;place-items:center;font-weight:700}
+@media(max-width:720px){.vs{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="alvo">
+<section class="band" id="vault">
   <div class="wrap">
-    <h2>Se o plugin BU aceitar, o plugin da tribo fica só com o que é do consig</h2>
-    <p class="lede">Compare onde cada capacidade mora hoje e no cenário em que as propostas são aceitas.</p>
-    <div class="toggle" role="group" aria-label="Cenário">
-      <button id="bHoje" type="button" aria-pressed="false">Hoje</button>
-      <button id="bAlvo" type="button" aria-pressed="true">Alvo, com propostas aceitas</button>
+    <h2>Por que a porta do Vault: regra de negócio só vale com fonte, estado, vigência e versão</h2>
+    <p class="lede">No consig, nenhuma regra de negócio vive fora do Vault, e a PO é a fonte da verdade. Uma regra citada sem saber se está vigente ou de qual versão veio é pior do que regra nenhuma: o agente implementa uma regra revogada com toda a confiança.</p>
+    <div class="vs">
+      <div class="card"><h3>Como o plugin BU lê o Vault hoje</h3><ul>
+        <li>Localiza por <code>vault.caminho</code>, plugin instalado ou <code>vault.clone</code>.</li>
+        <li>Lê notas OKF por squad e tribo, ignora <code>deprecated</code>, marca <code>draft</code> e <code>stale_after</code>, prioriza por relevância e orçamento.</li>
+        <li>Cada nota é premissa para o humano confirmar. Sem Vault, usa o código e pergunta.</li>
+        <li><b>Falta:</b> estado de negócio, vigência, commit e falha explícita. Erros de leitura são ignorados em silêncio.</li>
+      </ul></div>
+      <div class="card"><h3>Como o vault-port do consig lê</h3><ul>
+        <li><b>Buscar</b> (<code>-Query</code>): até 10 caminhos com estado e vigência, mais o commit.</li>
+        <li><b>Obter</b> (<code>-Read</code>): conteúdo com origem, estado, vigência e commit; recusa caminho fora do repositório ou não rastreado.</li>
+        <li><b>Versão</b> (<code>-Status</code>): estado do Vault e commit; versão não verificada nunca conta como aprovada.</li>
+        <li>Códigos: 0 ok, 2 entrada inválida, 3 indisponível, 5 Vault ausente.</li>
+        <li><b>Ainda falta:</b> listar por estado, propor por comando e o adaptador de plugin, que hoje é um stub.</li>
+      </ul></div>
     </div>
-    <div class="sum" id="sum"></div>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Capacidade</th><th>Onde mora</th><th>O que a tribo fornece</th></tr></thead>
-        <tbody id="cap"></tbody>
-      </table>
+    <h3>A porta B em cinco linhas</h3>
+    <ol class="steps5">
+      <li>O plugin BU define um contrato agnóstico para buscar, obter, estado, versão e erros.</li>
+      <li>Cada tribo fornece um adaptador; o plugin do Vault guarda só as notas e a skill leitora.</li>
+      <li>Toda resposta separa fonte, estado, vigência, commit e versão não verificada.</li>
+      <li>Erros são explícitos: conhecimento indisponível nunca passa como aprovado.</li>
+      <li>Enquanto o contrato não existir, a tribo mantém o vault-port local (opção C).</li>
+    </ol>
+    <h3>O que a regra do catálogo de plugins muda</h3>
+    <p>Um plugin de conhecimento só pode ter notas e uma skill leitora, sem agentes nem scripts. A autoria (planejar, extrair, revisar e publicar notas) já existe no plugin BU: <code>bu-vault-plan</code>, <code>bu-vault-extract</code>, <code>bu-vault-publish</code> e os agentes <code>base-vault</code>, <code>-extrator</code> e <code>-revisor</code>. Então o Vault do consig vira só conteúdo, e a autoria usa o plugin BU.</p>
+    <h3>Se o plugin BU não adotar a porta</h3>
+    <p>O consig continua usando o Vault pelo vault-port. O que se perde: o discovery do plugin BU seguiria lendo notas sem estado nem vigência, e haveria duas leituras do mesmo Vault com regras diferentes. Nesse ponto, a tribo não usa o discovery do plugin BU para regra de negócio.</p>
+  </div>
+</section>
+
+<section class="band alt" id="divisao">
+  <div class="wrap">
+    <h2>Quem cuida do quê: Plugin BU, pacotes de stack, plugin da tribo e Vault</h2>
+    <div class="cards">
+      <div class="card"><b><span class="tag t-base">Plugin BU</span></b><span>Tudo que qualquer tribo usa igual: entrada, discovery, plano, fatias, revisão, fechamento, autoria do Vault, audit e os contratos (resultado, porta, verificação).</span></div>
+      <div class="card"><b><span class="tag t-stack">Pacotes de stack</span></b><span>Conhecimento de tecnologia, comum a várias tribos mas não agnóstico: Java/Spring, mensageria, bancos, testes, segurança. Instalados conforme a stack.</span></div>
+      <div class="card"><b><span class="tag t-trib">consig-</span></b><span>Só o que é do consig ou que o plugin BU ainda não cobre: perfis de rota, gates e validação, ambiente, métricas e logs, padrões, adaptador do Vault.</span></div>
+      <div class="card"><b><span class="tag t-vault">Vault</span></b><span>Regras de negócio e conhecimento da tribo, em notas OKF, com a skill leitora. Nada de agentes ou scripts.</span></div>
+    </div>
+    <h3>As 16 skills que ficam no plugin da tribo</h3>
+    <div class="scroll"><table class="stack"><thead><tr><th>Skill</th><th>Por que fica</th></tr></thead><tbody id="sk16"></tbody></table></div>
+    <h3>As 30 skills compartilhadas</h3>
+    <p>Nenhuma delas tem equivalência integral comprovada no plugin BU, então nenhuma sai ainda. A proposta é separar:</p>
+    <div class="vs">
+      <div class="card"><h3><span class="tag t-stack">16 de stack</span> → pacote opcional da BU</h3><p id="skB" style="margin:0"></p></div>
+      <div class="card"><h3><span class="tag t-trib">14 compartilhadas</span> → ficam disponíveis até haver equivalente</h3><p id="skC" style="margin:0"></p></div>
+    </div>
+    <p class="note">po-discovery, po-refine, tl-plan e tl-explore se sobrepõem ao discovery e ao plano do plugin BU; saem assim que a paridade de artefatos for demonstrada. O consig-grill não entra: usamos o bu-grill e pedimos só a cadência configurável.</p>
+    <h3>O que é do consig, na prática</h3>
+    <div class="scroll"><table class="stack"><thead><tr><th>Exemplo</th><th>Onde está</th></tr></thead><tbody id="ex"></tbody></table></div>
+  </div>
+</section>
+
+<section class="band" id="entrada">
+  <div class="wrap">
+    <h2>/demanda, bu-init e bu-start fazem coisas diferentes</h2>
+    <div class="scroll"><table class="stack"><thead><tr><th>Comando</th><th>Para que serve</th><th>Quando roda</th></tr></thead><tbody>
+      <tr><td><code>bu-init</code> (plugin BU)</td><td>Prepara o repositório: copia o núcleo, mapeia, configura, checa e roda o canário.</td><td>Uma vez por repositório, e ao atualizar o plugin BU</td></tr>
+      <tr><td><code>bu-start</code> (plugin BU)</td><td>Olha o pedido, indica o próximo passo (grill, triagem, protótipo, plano) e para. Não implementa.</td><td>No começo de cada demanda</td></tr>
+      <tr><td><code>/demanda</code> (consig)</td><td>Classifica em quatro rotas por risco, sinais e metadados, decide quando pedir o Jira e conduz a demanda inteira até o fechamento, chamando o agente certo em cada etapa.</td><td>No começo de cada demanda</td></tr>
+    </tbody></table></div>
+    <p>O <code>/demanda</code> concorre com o <code>bu-start</code>, não com o <code>bu-init</code>. A proposta 1 é o <code>bu-start</code> aceitar perfis de rota configuráveis; aí o <code>/demanda</code> encolhe para um arquivo de perfil da tribo. Enquanto isso, o <code>/demanda</code> é o orquestrador e chama os agentes do plugin BU onde eles servem.</p>
+    <h3>Como o fluxo encontra o plugin da tribo</h3>
+    <div class="cards">
+      <div class="card"><b>AGENTS.md avisa</b><span>"Repositório do consig; comece por /demanda; perfil: serviço." Se faltar, o /demanda gera pelo template e inclui no PR.</span></div>
+      <div class="card"><b>/demanda conduz</b><span>Grava a rota e o agente e as skills de cada etapa no plano da demanda.</span></div>
+      <div class="card"><b>Skills entram sozinhas</b><span>Com boa description, a skill da tribo carrega quando o assunto aparece, mesmo num agente do plugin BU.</span></div>
+      <div class="card"><b>Hooks garantem</b><span>O guard roda em qualquer agente: sem os gates, não há commit.</span></div>
     </div>
   </div>
 </section>
 
 <style>
-#dia{background:var(--soft)}
-.onb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 26px}
+.onb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 22px}
 .onb div{background:var(--bg);border-radius:12px;padding:14px}
 .onb b{display:block;font-size:17px;margin-bottom:4px}
 .onb span{font-size:14px;color:var(--mute)}
-.routes{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
-.routes button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.routes button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}
-.routes button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.rdesc{color:var(--mute);margin-bottom:16px}
-.flow{list-style:none;margin:0;padding:0;counter-reset:s}
-.flow li{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:0 0 16px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:999px;padding:3px}
+.seg button{font:inherit;font-weight:700;font-size:15px;border:0;background:none;color:var(--ink);padding:8px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible,.rt button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.rt{display:flex;flex-wrap:wrap;gap:8px}
+.rt button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.rt button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}
+.flow{list-style:none;margin:12px 0 0;padding:0;counter-reset:s}
+.flow li{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:0 0 14px}
 .flow li::before{counter-increment:s;content:counter(s);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--ink);color:var(--bg)}
 .flow li:not(:last-child)::after{content:"";position:absolute;left:16px;top:36px;bottom:0;width:2px;background:var(--line)}
 .flow .s{background:var(--bg);border-radius:12px;padding:12px 14px}
-.flow .s h3{font-size:17px;margin-bottom:4px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.flow .s p{font-size:15px;color:var(--mute);margin:0}
-.flow .chg{font-size:14px;margin-top:6px;color:var(--ink)}
-@media(max-width:780px){.onb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.flow h3{font-size:17px;margin:0 0 4px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow p{font-size:15px;color:var(--mute);margin:0}
+.flow .chg{font-size:14px;margin-top:6px}
+@media(max-width:820px){.onb{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section class="band" id="dia">
+<section class="band alt" id="dia">
   <div class="wrap">
-    <h2>O dia a dia do dev novo: instala uma vez, depois só escolhe a rota</h2>
+    <h2>O dia a dia do dev novo: instala uma vez, depois só descreve o pedido</h2>
     <div class="onb">
-      <div><b>1. Instala</b><span>Plugin BU, plugin consig- e Vault pelo catálogo de plugins. Enquanto o plugin do Vault não sai, o adaptador lê o repositório Git.</span></div>
-      <div><b>2. Configura</b><span>Caminho ou plugin do Vault e o perfil do repositório no AGENTS.md (serviço, biblioteca, script, docs, infra).</span></div>
-      <div><b>3. Pré-demanda</b><span>Ao abrir uma demanda, os três são atualizados sozinhos. Se falhar, para com código 5.</span></div>
-      <div><b>4. /demanda</b><span>Descreve o pedido. O roteador escolhe a rota; o Jira só é pedido quando houver mudança em serviço.</span></div>
+      <div><b>1. Instala</b><span>Plugin BU, pacote de stack e plugin consig- pelo catálogo de plugins. O Vault entra pelo plugin quando publicado; até lá, pelo repositório Git.</span></div>
+      <div><b>2. Prepara</b><span>Node 22 ou 24, Git e Git Bash. bu-init no repositório. Os scripts .ps1 rodam por wrappers .cmd com ExecutionPolicy Bypass.</span></div>
+      <div><b>3. Pré-demanda</b><span>Confere se plugin BU e consig- estão na faixa de versões compatível e atualiza o Vault. Fora da faixa, para com código 5.</span></div>
+      <div><b>4. /demanda</b><span>Descreve o pedido. A rota é escolhida; o Jira só é pedido quando vai haver branch, pasta da demanda ou commit.</span></div>
     </div>
-    <div class="toggle" role="group" aria-label="Cenário do fluxo">
-      <button id="fHoje" type="button" aria-pressed="false">Hoje</button>
-      <button id="fAlvo" type="button" aria-pressed="true">Alvo</button>
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="Cenário"><button id="fHoje" type="button">Hoje</button><button id="fAlvo" type="button">Alvo</button></div>
+      <div class="rt" role="group" aria-label="Rota" id="rt"></div>
     </div>
-    <div class="routes" role="group" aria-label="Rota" id="routes"></div>
-    <p class="rdesc" id="rdesc"></p>
+    <p class="lede" id="rdesc" style="margin-top:8px"></p>
     <ol class="flow" id="flow"></ol>
-    <p class="note">Deploy e gestão de mudança continuam manuais e fora do fluxo. Nenhuma demanda real roda até o guard do harness ser promovido (G5).</p>
+    <p class="note">Deploy e gestão de mudança seguem manuais e fora do fluxo. No cenário Alvo, cada etapa mostra quem executa se as propostas forem aceitas.</p>
+  </div>
+</section>
+
+<style>
+.scn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.scn .card{border-top:5px solid var(--base)}
+.scn .card:nth-child(2){border-top-color:var(--hum)}
+.scn .card:nth-child(3){border-top-color:var(--red)}
+.scn ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.ph{display:grid;gap:8px;margin-top:12px}
+.ph div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ph b{color:var(--red)}
+@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="cenarios">
+  <div class="wrap">
+    <h2>Três cenários, e em nenhum a tribo fica parada</h2>
+    <div class="scn">
+      <div class="card"><b>Plugin BU aceita</b><ul>
+        <li>/demanda vira perfil de rota no bu-start.</li>
+        <li>vault-port vira adaptador da porta do plugin BU.</li>
+        <li>Orquestrador e validadores viram plugins de verificação.</li>
+        <li>consig- fica com padrões, ambiente, métricas, DB, APF e gates da tribo.</li>
+      </ul></div>
+      <div class="card"><b>Plugin BU aceita em parte</b><ul>
+        <li>Cada proposta aceita sai do consig- na versão seguinte.</li>
+        <li>As recusadas ficam como adendo, com plano B já desenhado.</li>
+        <li>O plugin encolhe a cada versão do plugin BU.</li>
+      </ul></div>
+      <div class="card"><b>Plugin BU recusa</b><ul>
+        <li>O consig segue com o próprio fluxo e usa as peças do plugin BU que encaixam: grill, plano, executor de fatia, revisão isolada, arcbase e autoria do Vault.</li>
+        <li>Plugin maior e mais manutenção para a tribo.</li>
+        <li>Discovery do plugin BU não é usado para regra de negócio.</li>
+      </ul></div>
+    </div>
+    <h3>Plano evolutivo</h3>
+    <div class="ph" id="ph"></div>
+    <h3>Como as versões se conversam</h3>
+    <p>O plugin da tribo declara a faixa do plugin BU que aceita (por exemplo, <code>base &gt;=1.2 &lt;1.3</code>). Os devs ficam na stable; o chapter testa a unstable no fixture com uma Consulta, uma Padrão e o audit. Passou: sobe a faixa e publica nova versão do consig- com changelog. Testes de contrato verificam por script que os nomes e formatos dos agentes do plugin BU usados pela tribo continuam iguais.</p>
+  </div>
+</section>
+
+<section class="band alt" id="casa">
+  <div class="wrap">
+    <h2>Nosso dever de casa: o que a tribo corrige antes de empacotar</h2>
+    <p class="lede">A análise também mostrou inconsistências no harness do consig. Elas não dependem do plugin BU.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Situação</th></tr></thead><tbody id="casaT"></tbody></table></div>
+  </div>
+</section>
+
+<section class="band" id="perguntas">
+  <div class="wrap">
+    <h2>Perguntas para o time do plugin BU</h2>
+    <ol id="perg" style="font-size:17px;max-width:80ch"></ol>
+  </div>
+</section>
+
+<section class="band alt" id="glossario">
+  <div class="wrap">
+    <h2>Glossário</h2>
+    <div class="scroll"><table class="stack"><thead><tr><th>Termo</th><th>Significado</th></tr></thead><tbody id="glo"></tbody></table></div>
   </div>
 </section>
 
 <script>
 {
-const T={base:['t-base','BU crédito'],trib:['t-trib','consig-'],vault:['t-vault','Vault'],hum:['t-hum','Humano']};
+const T={base:['t-base','BU crédito'],trib:['t-trib','consig-'],vault:['t-vault','Vault'],stack:['t-stack','Stack'],hum:['t-hum','Humano']};
 const tag=k=>`<span class="tag ${T[k][0]}">${T[k][1]}</span>`;
 const $=id=>document.getElementById(id);
+const rows=(id,a)=>{$(id).innerHTML=a.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')};
 
-$('baseHoje').innerHTML=[
-['Discovery de dor e ticket','com o grill dele, até cinco perguntas por rodada'],
-['Plano em fatias','base-plan'],
-['Execução por fatia','base-implement, um chat por fase; aceita executor externo opt-in'],
-['Revisão isolada de código','base-review e base-gf'],
-['Fechamento','arquivo da demanda, descrição de PR, extração de lições'],
-['Execução fora do git','pasta .base/'],
-['Audit de skills e agentes','auditar.mjs: nomes, description, tamanho, hooks']
-].map(([a,b])=>`<li>${a}<small>${b}</small></li>`).join('');
+rows('baseCmds',[
+['<code>bu-init</code>','Prepara o repositório, copia o núcleo, mapeia, checa e roda o canário','Instalação'],
+['<code>bu-doctor</code>','Diagnostica instalação e chat','Instalação'],
+['<code>bu-canario</code>','Verifica isolamento e hooks','Instalação'],
+['<code>bu-configurar</code>','Ajusta verificação e padrões do repositório','Instalação'],
+['<code>bu-tour</code>','Demonstra uma mudança de exemplo fora do repositório do dev','Instalação'],
+['<code>bu-start</code>','Indica o próximo passo e para','Entrada'],
+['<code>bu-ticket</code>','Mostra ou fixa o ticket da sessão','Entrada'],
+['<code>bu-grill</code>','Entrevista e gera o briefing','Discovery'],
+['<code>bu-triagem</code>','Briefing a partir de ticket ou incidente existente','Discovery'],
+['<code>bu-prototipo</code>','Esclarece uma decisão com código descartável','Discovery'],
+['<code>bu-contexto</code>','Prepara perfil e consulta conhecimento de pastas','Discovery'],
+['<code>bu-mapa</code>','Consulta mapa, chamadas e impacto','Discovery'],
+['<code>bu-plan</code>','Aciona o planejamento','Plano'],
+['<code>bu-implement</code>','Coordena a implementação','Construção'],
+['<code>bu-review</code>','Revisão isolada de spec ou código (é skill, não agente)','Revisão'],
+['<code>bu-arcbase</code>','Aciona o arcbase','Fechamento'],
+['<code>bu-fechar</code>','Conhecimento depois do QA','Fechamento'],
+['<code>bu-lembrar</code>','Propõe lição, sujeita a aprovação','Conhecimento'],
+['<code>bu-vault-plan</code>','Inventaria e planeja a extração de notas','Conhecimento'],
+['<code>bu-vault-extract</code>','Extrai e revisa notas por fatia','Conhecimento'],
+['<code>bu-vault-publish</code>','Valida e aplica notas no clone do Vault; o humano conduz o PR','Conhecimento'],
+['<code>bu-agentes</code>','Lista, ajusta ou cria agentes com prévia','Personalização'],
+['<code>bu-squad-audit</code>','Audita personalização e configuração','Personalização'],
+['<code>bu-adotar</code>','Copia specs e decisões de outro formato de spec uma vez','Personalização'],
+['<code>bu-uso</code>','Relatório local de uso','Personalização']
+]);
+rows('baseAg',[
+['<code>base</code>','Entrada, init e utilitários'],['<code>base-discovery</code>','Entrevista, triagem e protótipo'],['<code>base-plan</code>','Plano, spec e revisão de spec'],['<code>base-implement</code>','Coordena fatias e revisão de código'],['<code>base-implementador</code>','Executa uma fatia; aceita executor externo registrado'],['<code>base-gf</code>','Revisão isolada por lente (goldfish)'],['<code>base-arcbase</code>','Arcbase, PR, QA e conhecimento'],['<code>base-vault</code>','Coordena extração e publicação no Vault'],['<code>base-vault-extrator</code>','Escreve as notas do pacote de extração'],['<code>base-vault-revisor</code>','Confere notas contra as fontes']
+]);
 
-$('tribHoje').innerHTML=[
-['/demanda com quatro rotas','Consulta, Express, Padrão, Completo; Jira só quando muda serviço'],
-['Porta do Vault','fonte, estado, vigência e commit; adaptador de repositório'],
-['Discovery de PO e TL','regras do consig, métricas definidas no discovery'],
-['Validador independente','por fatia e final, gates G0–G13, memória curta'],
-['Validação de ambiente','API em dev e homologação; Dynatrace quando o MCP chegar'],
-['Métricas e logs','lib interna e docs/metricas.md'],
-['DoR e DoD por perfil','serviço, biblioteca, script, docs, infra'],
-['Gatilho do Vault','proposta só com a demanda em produção e validada pela PO']
-].map(([a,b])=>`<li>${a}<small>${b}</small></li>`).join('');
+$('r4').innerHTML=[
+['Consulta','Inspeção ou comparação sem mudança. Leitura e script, resposta com evidência. Sem branch, PR, spec ou Jira.'],
+['Express','Mudança fechada ou lote mecânico com mapa. Tarefa única, executor e verify, checks focados e revisão proporcional.'],
+['Padrão','Bug incerto ou evolução de serviço. Atual, esperado e o que não muda; plano curto; implementar; validação independente.'],
+['Completo','Comportamento de negócio, contrato, migração ou cutover. Spec com aprovação humana, plano em ondas, orquestrador, Safety Gate, validação final.']
+].map(r=>`<div class="r4"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
+
+rows('agMap',[
+['<code>product</code>','Requisitos e spec',tag('base')+' base-discovery + regra de negócio e aceite no consig-'],
+['<code>planner</code>','Plano e impactos',tag('base')+' base-plan + gates e contratos no consig-'],
+['<code>implementer</code>','Uma fatia, testes e commit',tag('base')+' base-implementador, após validar contrato e Git'],
+['<code>reviewer-pilot</code>','Revisão opcional',tag('base')+' base-gf, após testar as lentes'],
+['<code>orchestrator</code>','Ondas, integração e validação',tag('trib')+' até o plugin BU seguir sozinho entre ondas (proposta 3)'],
+['<code>validator</code>','G0–G13 independente',tag('trib')+' o goldfish complementa, não substitui'],
+['<code>advisor</code>','Destrava impasse, sem escrever',tag('trib')+' provisório; sem equivalente no plugin BU'],
+['<code>consig-executor</code>','Pacote de fatia com dono e leitura',tag('trib')+' até provar o contrato de executor externo'],
+['<code>consig-validator</code>','Aceite independente por critério',tag('trib')],
+['<code>consig-env-validator</code>','Homologação e observabilidade',tag('trib')+' sem equivalente no plugin BU']
+]);
+
+rows('gt',[
+['<b>G0</b> Escopo e aceite','Critérios de aceite, regras de negócio, testes, rastreabilidade e spec','Fatia e final','rn-coverage, orchestrate analyze','Não zero; o número depende do caso'],
+['<b>G1</b> Integridade','Diff, arquivos inesperados, segredos, documentos permitidos','Fatia e final','git diff; parte coberta pelo Safety Gate','1'],
+['<b>G2</b> Build','Compilação declarada no AGENTS.md','Fatia e final','verify -SkipTests','1 falha · 3 sem prova'],
+['<b>G3</b> Unitários','Casos positivos e negativos, suíte de testes','Fatia e final','verify','1 falha · 3 sem prova'],
+['<b>G4</b> Integração','Adaptadores, persistência, mensagens e clientes alterados','Fatia e final','verify conforme o escopo','1 falha · 3 sem prova'],
+['<b>G5</b> Arquitetura','Dependências, fronteiras, padrão e nomes','Fatia e final','Revisão; sem script próprio','Bloqueia aprovação'],
+['<b>G6</b> Segurança','Validação de entrada, autenticação, segredos, dados e dependências','Fatia e final','Revisão e checagem de dependências','Bloqueia aprovação'],
+['<b>G7</b> Concorrência','Estado, transações, retries, ordem e idempotência','Fatia e final','Testes e revisão','Bloqueia aprovação'],
+['<b>G8</b> Performance','Queries, índices, pools e bloqueios','Fatia e final','Inspeção','Bloqueia aprovação'],
+['<b>G9</b> Observabilidade','Logs, métricas, correlação e cardinalidade','Fatia e final','Revisão','Bloqueia aprovação'],
+['<b>G10</b> Contratos','Configuração, compatibilidade e migração','Fatia e final','Revisão','Bloqueia aprovação'],
+['<b>G11</b> Documentação','Docs, AGENTS.md e fechamento','Final','Revisão','Bloqueia aprovação'],
+['<b>G12</b> Commits','Atomicidade, escopo e mensagens','Final','git log','Bloqueia aprovação'],
+['<b>G13</b> Arquivos de execução','Artefatos de execução ignorados e fora do histórico','Onda e final','git check-ignore, git log; Safety Gate','1']
+]);
+
+$('cov').innerHTML=[
+['Entrada','O plugin BU roteia tipos de entrada e conduz discovery e aprovação humana da spec.','Perfis de demanda configuráveis; ticket por política (hoje o contrato aceita ticket.noId, mas grill e plano exigem Jira); regras de negócio com proveniência; métricas definidas no discovery.'],
+['Construção','Plano em fatias, executor por fatia, N fatias e paralelo de fatias independentes.','Seguir sozinho entre ondas até o gate humano, com validação independente por fatia; DoR e DoD por perfil de repositório; observabilidade garantida dentro da fatia.'],
+['Verificação','Revisão isolada (goldfish) e registro de QA.','Extensões para gates da tribo, evidência de ambiente (API em homologação, observabilidade) e requisitos transversais, sem sucesso silencioso.'],
+['Fechamento','Arcbase, descrição de PR, lições e extração de conhecimento.','Gatilho de publicação configurável (no consig: só em produção e com validação da PO); contrato de resultado comum; check de AGENTS.md no serviço.']
+].map(c=>`<div class="cv"><div><h3>${c[0]}</h3><span class="st">parcial</span></div><div><b>Já cobre</b>${c[1]}</div><div><b>Falta</b>${c[2]}</div></div>`).join('');
 
 const P=[
-['Roteador de entrada por perfil de demanda','Cada tribo declara as rotas e quando o ticket é obrigatório.','/demanda vira só o perfil de rotas do consig','/demanda continua inteiro no consig-'],
-['Contrato de conhecimento','Porta com fonte, versão, estado, vigência e indisponibilidade; cada tribo pluga o seu Vault.','consig- mantém só o adaptador','porta própria no consig- (opção C)'],
-['Verificação plugável por fatia e ambiente','A tribo pluga testes, ambiente e observabilidade, sem sucesso silencioso.','validador e env-validator viram plugins de verificação','validadores seguem como agentes consig-'],
-['DoR e DoD configuráveis','Critérios de entrada e saída por tipo de repositório ou demanda.','consig- só declara os perfis','checagem de perfil fica no consig-'],
-['Modo autônomo de várias fatias','Opcional: despacha todas as fatias, valida cada uma e para no gate humano.','orquestrador do consig sai','orquestrador consig- substitui esse ponto'],
-['Contrato de resultado único','RESULT: e códigos 0–6 em scripts e agentes, falha fechada.','tudo fala a mesma língua','consig- converte na borda'],
-['Skill determinística como padrão','O script faz o mecânico e a IA só julga: menos tokens.','skills consig- ficam menores','padrão vale só no consig-'],
-['Gatilho de publicação de conhecimento','Cada tribo define quando o conhecimento é publicado e quem aprova.','regra do Vault vira configuração','gatilho fica no consig-'],
-['Template e check de AGENTS.md','Para o repositório de serviço, sem empacotar o arquivo.','AGENTS.md v2 vira o padrão da BU','check fica no consig-'],
-['Cadência do grill e diagrama verificável','Uma pergunta por vez como opção; JSON de diagrama que vira Mermaid com evidência.','consig-grill some; archify vira skill da BU','consig-archify fica no consig-']
+['Roteador por perfil de demanda','P1 · M','Toda demanda passa pelo mesmo rito. O bu-start indica o próximo passo, mas não conhece perfis como Consulta, Express, Padrão e Completo. O contrato aceita ticket.noId, mas grill e plano exigem Jira.','O bu-start lê perfis declarados pela tribo: etapas, entradas, artefatos, gates humanos e mecânicos, e a política de ticket.','Cada tribo calibra o rito ao risco, sem roteador paralelo. Consulta não gasta crédito com agente de implementação.','/demanda e demanda-classify locais.'],
+['Porta de conhecimento com proveniência','P1 · M','O discovery lê notas como premissa, sem estado de negócio, vigência e commit, e ignora erros de leitura.','Contrato público para buscar, obter, estado, versão e erros; cada tribo pluga o adaptador do seu Vault.','Regra citada com fonte e vigência em qualquer tribo; falha explícita quando o Vault está fora.','vault-port local (opção C).'],
+['Modo autônomo entre ondas','P1 · M','N fatias e paralelo existem, mas o fluxo para depois de cada lote.','Modo opcional que segue onda a onda até o gate humano, com validação independente por fatia e parada em falha.','Menos intervenção manual, decisão humana preservada.','Orquestrador e validadores locais.'],
+['Verificação plugável e DoR/DoD por perfil','P1 · M','Revisão isolada não cobre gates da tribo, homologação ou métricas; não há DoR/DoD por tipo de repositório.','Ponto de extensão para gates de verificação que devolvem evidência e status; critérios de entrada e saída por perfil.','Cada tribo traz seus gates sem trocar o fluxo.','Validator, env-validator e engineering-intelligence locais.'],
+['Contrato de resultado comum','P2 · S','O plugin BU usa 0–3; o harness usa 0–6; agentes falam em texto (DONE, FAILED, BLOCKED).','Mapear categorias sem mudar o significado dos códigos atuais do plugin BU: 4 parcial, 5 dependência indisponível, 6 erro interno.','Integração entre scripts e agentes de tribos diferentes, falha sempre explícita.','Adaptador local testado.'],
+['Skill determinística como padrão','P2 · S','O plugin BU já separa mecânico e julgamento, mas não formaliza. G5 a G11 ainda dependem de revisão.','Padrão de skill: script faz o mecânico com RESULT e código; a IA só julga; lint opcional mais estrito (200 caracteres de description, 100 linhas).','Menos tokens e menos variação entre execuções.','Checks locais.'],
+['Template e check de AGENTS.md','P2 · S','O plugin BU não cria nem exige AGENTS.md; cada repositório fica de um jeito.','Template curto e check opt-in no repositório de serviço, sem empacotar o arquivo.','Repositórios legíveis por qualquer agente; dev novo se orienta em minutos.','repo-instructions local.'],
+['Gatilho de publicação de conhecimento','P2 · S','A extração ocorre depois do QA e do PR; o consig só publica com a demanda em produção e a PO validando.','Gatilho configurável, separado da coleta de lições, com aprovação humana e trilha de origem.','Cada tribo segue a governança do seu Vault.','vault-port e learn-lessons locais.'],
+['Pacotes de stack da BU','P2 · M','O plugin BU é agnóstico de tecnologia, mas várias tribos usam Java/Spring, mensageria e bancos.','Pacotes opcionais mantidos pela BU, fora do núcleo: Java/Spring, mensageria, dados, testes, segurança.','Uma vez por stack, não uma por tribo.','16 skills de stack ficam como dependência compartilhada.'],
+['Cadência configurável do grill','P3 · S','O bu-grill faz até cinco perguntas por rodada.','Opção de uma pergunta por vez, com resposta recomendada.','Entrevistas mais profundas onde a tribo precisar.','Adendo de cadência ao bu-grill.'],
+['Diagrama verificável','P3 · M','Não há no plugin BU uma forma de gerar diagrama com evidência no código.','Skill que valida um JSON (nós, ligações, evidência por caminho) e gera Mermaid, no runtime do plugin BU.','Mapa de arquitetura confiável em qualquer repositório.','consig-archify local.']
 ];
-$('props').innerHTML=P.map((p,i)=>`<div class="prop"><div class="n">${i+1}</div><div><h3>${p[0]}</h3><p>${p[1]}</p></div><div class="b"><div><b>Se aceita:</b> ${p[2]}</div><div><b>Se recusada:</b> ${p[3]}</div></div></div>`).join('');
+$('props').innerHTML=P.map((p,i)=>`<div class="pr"><div class="n">${i+1}</div><div><h3>${p[0]}<span class="pri">${p[1]}</span></h3><div class="g"><div><b>Problema</b>${p[2]}</div><div><b>Proposta</b>${p[3]}</div><div><b>Ganho para todas as tribos</b>${p[4]}</div><div><b>Plano B do consig</b>${p[5]}</div></div></div></div>`).join('');
 
-const C=[
-['Roteador de entrada','trib','base','perfil de rotas do consig'],
-['Discovery de dor e ticket','base','base','perguntas de PO e TL do consig'],
-['Sabatina (grill)','trib','base','cadência de uma pergunta por vez'],
-['Consulta de regras','trib','base','adaptador do Vault (repositório hoje, plugin depois)'],
-['Regras de negócio','vault','vault','todas; nenhuma fora do Vault'],
-['Spec e aprovação','trib','base','frontmatter e Safety Gate do consig'],
-['Plano em fatias','base','base','fatia final de instrumentação'],
-['DoR e DoD','trib','base','perfis: serviço, biblioteca, script, docs, infra'],
-['Execução de várias fatias','trib','base','nada'],
-['Revisão de código','base','base','code-review-consig'],
-['Validação independente G0–G13','trib','trib','validador plugado na verificação do plugin BU'],
-['API e ambiente','trib','trib','env-validator, cURL, Dynatrace'],
-['Métricas e logs','trib','trib','lib interna e docs/metricas.md'],
-['Diagrama verificável','trib','base','nada'],
-['Fechamento e PR','base','base','README e AGENTS.md atualizados'],
-['Proposta ao Vault','trib','base','gatilho: produção e PO'],
-['Lições da demanda','trib','base','destino das lições do consig'],
-['Audit de skills e agentes','base','base','limites mais rígidos, opcionais']
-];
-let scen='alvo';
-function drawCap(){
-  const k=scen==='alvo'?2:1;
-  $('cap').innerHTML=C.map(c=>`<tr><td>${c[0]}</td><td>${tag(c[k])}</td><td>${scen==='alvo'?c[3]:(c[1]==='trib'?'implementação inteira':'—')}</td></tr>`).join('');
-  const n=x=>C.filter(c=>c[k]===x).length;
-  $('sum').innerHTML=`<div><b>${n('trib')}</b>capacidades inteiras no consig-</div><div><b>${n('base')}</b>no plugin BU</div><div><b>${n('vault')}</b>no Vault</div>`;
-  $('bHoje').setAttribute('aria-pressed',scen==='hoje');$('bAlvo').setAttribute('aria-pressed',scen==='alvo');
-}
-$('bHoje').onclick=()=>{scen='hoje';drawCap()};$('bAlvo').onclick=()=>{scen='alvo';drawCap()};
+rows('sk16',[
+['<code>demanda</code>','Quatro rotas e política de Jira que o bu-start ainda não tem'],
+['<code>engineering-intelligence</code>','Gates G0–G13 sem equivalência integral no plugin BU'],
+['<code>vault-port</code>','Adaptador com estado, vigência e versão, até a porta B'],
+['<code>consig-discovery</code>','Estende o discovery com DoR, regra do Vault e cadência'],
+['<code>env-validation</code>','Controles de homologação; produção proibida'],
+['<code>observability</code>','Instrumentação com a lib de log estruturado da tribo'],
+['<code>consig-metricas</code>','Dimensões e inventário em docs/metricas.md'],
+['<code>learn-lessons</code>','Destino e governança locais das lições'],
+['<code>repo-instructions</code>','Template e check do AGENTS.md'],
+['<code>code-review-consig</code>','Checklist Java e bancário que complementa o goldfish'],
+['<code>consig-code-standard</code>','Convenções consig-*, ports e use cases'],
+['<code>naming-hybrid-ptbr</code>','Pacotes em inglês, domínio em português'],
+['<code>db-changesets</code>','Padrão de changelog dos repositórios DB'],
+['<code>apf-rules</code>','Histórias para contagem APF'],
+['<code>consig-propor-melhoria</code>','Encaminha melhorias para a camada certa'],
+['<code>consig-archify</code>','Diagrama verificável, até existir no plugin BU']
+]);
+$('skB').textContent='api-design, clean-architecture, config-formatting, dependency-governance, dynatrace, java-spring, jira-confluence, mermaid-generator, messaging, mongodb, okf-knowledge, performance, redis, resilience, security, testing.';
+$('skC').textContent='bpmn, slides-corporativos, humanize, po-discovery, po-refine, po-user-stories, release-readiness, setup-doc-repo, tech-docs, test-scenarios, tl-explore, tl-plan, tl-refine, work-vault.';
+
+rows('ex',[
+['Regra de negócio só pelo Vault, citando estado, vigência e commit; regra ausente nunca é inventada','consig-discovery'],
+['Perfis de repositório (serviço, biblioteca, script, docs, infra) com DoD diferente','dod.ps1'],
+['Métricas sem identificadores nas dimensões, inventário em docs/metricas.md','consig-metricas'],
+['Log estruturado com a lib da tribo e anotações de observabilidade','observability'],
+['Observabilidade em homologação, com gate habilitado e sem credencial no texto','env-validation'],
+['DB: arquivo vivo por modalidade, tipo e produto, com incremento de changeSet','db-changesets'],
+['Histórias escritas para a contagem APF','apf-rules'],
+['Nomes Java híbridos: pacotes em inglês, domínio em português','naming-hybrid-ptbr'],
+['Convenções consig-*, ports e use cases','consig-code-standard'],
+['AGENTS.md curto com comandos e decisões do serviço','repo-instructions']
+]);
 
 const S={
-pre:['Pré-demanda','trib','base','Atualiza o plugin BU, consig- e Vault antes de começar.','O init do plugin BU atualiza; o consig- só confere o Vault.'],
-rot:['/demanda classifica a rota','trib','base','O roteador escolhe a rota pelo pedido.','Roteador do plugin BU com o perfil de rotas do consig.'],
-vq:['Consulta ao Vault','trib','vault','Resposta com fonte, estado, vigência e commit. Sem fonte, para.','Contrato do plugin BU, adaptador do consig.'],
-jira:['Pede o Jira','hum','hum','Só agora, porque vai criar branch e docs/ai/<JIRA>/.',''],
-grillc:['Sabatina curta','trib','base','Até 5 perguntas, uma por vez, com resposta recomendada.','grill do plugin BU com cadência de uma pergunta.'],
-disc:['Discovery de PO e TL','trib','base','Consulta o Vault, sabatina, define as métricas.','Discovery do plugin BU; regras de PO e TL vêm do consig-.'],
-spec:['Spec e aprovação','trib','hum','Spec com frontmatter; o dev ou a PO aprova. Gate obrigatório.','Gate humano do plugin BU; frontmatter do consig.'],
-arch:['Impacto de arquitetura','trib','base','Diagrama verificável: cada nó com evidência no código.','Skill de diagrama da BU.'],
-plan1:['Plano de 1 ou 2 fatias','base','base','Plano curto, sem spec formal.',''],
-plan:['Plano em fatias','base','base','Fatias com skills por tarefa e a fatia final de instrumentação.','DoR e DoD do perfil do repositório.'],
-impl:['Implementação de todas as fatias','trib','base','O orquestrador despacha um executor por fatia.','Modo autônomo do plugin BU; o modelo é escolhido na hora.'],
-val:['Validação independente por fatia','trib','trib','Validador de memória curta roda o build e confere plano e aceite.','Plugado na verificação do plugin BU.'],
-env:['Testes de API em dev ou homologação','trib','trib','cURL e coleção; Dynatrace quando o MCP chegar. Nunca produção.',''],
-fin:['Validação final','trib','trib','Confere o plano inteiro e os gates G0–G13.',''],
-pr:['PR, README e AGENTS.md','base','base','Descrição de PR e documentação atualizada.','Check de AGENTS.md da BU.'],
+pre:['Pré-demanda','trib','trib','Confere versões e atualiza o Vault. Falha para com código 5.','Faixa de versões do plugin BU declarada no consig-.'],
+cls:['Classificação da rota','trib','base','demanda-classify lê sinais e metadados; na dúvida, Padrão e confirmação humana.','bu-start com o perfil de rotas do consig.'],
+vq:['Consulta ao Vault','trib','base','vault-port: fonte, estado, vigência e commit. Sem fonte, para.','Porta do plugin BU com adaptador do consig.'],
+ans:['Resposta com evidência','trib','base','Leitura e scripts; sem branch, PR ou spec.',''],
+jira:['Pede o Jira','hum','hum','Só quando vai criar branch, pasta da demanda ou commit.','Política de ticket do perfil (ticket.noId coerente em grill e plano).'],
+x1:['Tarefa única com mapa','trib','base','Executor e verify, checks focados.','Executor de fatia do plugin BU.'],
+rv:['Revisão proporcional','trib','base','Revisão do tamanho do risco.','bu-review / goldfish.'],
+cur:['Atual, esperado e o que não muda','trib','base','Registro curto do comportamento.','Triagem ou grill do plugin BU.'],
+pl:['Plano curto','trib','base','Tarefa ou poucas fatias.','base-plan com DoR e DoD do perfil.'],
+im:['Implementação','trib','base','Implementer por fatia.','base-implementador.'],
+vi:['Validação independente','trib','trib','Validator de memória curta: roda o build, confere plano e aceite.','Plugado na verificação do plugin BU.'],
+prd:['Discovery e spec de negócio','trib','base','Product: regra do Vault, métricas, spec com frontmatter.','base-discovery + regras do consig-.'],
+ap:['Aprovação humana da spec','hum','hum','Gate obrigatório.','Gate humano do plugin BU.'],
+an:['Plano em ondas','trib','base','Planner e orchestrate analyze; aprovação da ordem.','base-plan.'],
+orq:['Ondas: dispatch, integração, Safety Gate','trib','base','Orchestrator despacha, integra e roda o Safety Gate em cada onda.','Modo autônomo do plugin BU com Safety Gate plugado.'],
+lt:['Validação light por onda e correção','trib','trib','Validator light; falha volta para correção.',''],
+env:['API e ambiente','trib','trib','dev ou homologação; Dynatrace quando o MCP chegar; nunca produção.',''],
+fin:['Validação final G0–G13','trib','trib','Validator confere todos os gates.',''],
+pr:['PR, README e AGENTS.md','trib','base','Publicação para revisão humana.','base-arcbase + check de AGENTS.md.'],
 dep:['Merge e deploy','hum','hum','Manual, fora do fluxo.',''],
-vp:['Proposta ao Vault','trib','base','Só com a demanda em produção; a PO valida o PR no Vault.','Gatilho configurado pelo consig.'],
-les:['Lição da demanda','trib','base','O que aprendeu vira lição para o próximo.','Lições do plugin BU com destino do consig.']
+vp:['Proposta ao Vault','trib','base','Só com a demanda em produção; a PO valida o PR.','bu-vault-extract e publish com o gatilho do consig.']
 };
 const R={
-consulta:['Consulta','Pergunta sobre regra ou sistema. Não cria branch nem muda código.',['pre','rot','vq']],
-express:['Express','Mudança pequena e de baixo risco.',['pre','rot','jira','grillc','plan1','impl','val','pr','dep']],
-padrao:['Padrão','Demanda normal de serviço, com spec aprovada.',['pre','rot','jira','disc','spec','plan','impl','val','env','fin','pr','dep','vp','les']],
-completo:['Completo','Alteração de regra ou de arquitetura. Isenção de RN não vale aqui.',['pre','rot','jira','disc','spec','arch','plan','impl','val','env','fin','pr','dep','vp','les']]
+consulta:['Consulta','Inspeção ou comparação sem mudança. Não cria branch, PR nem spec, e não pede Jira.',['pre','cls','vq','ans']],
+express:['Express','Mudança fechada ou lote mecânico com mapa.',['pre','cls','jira','x1','vi','rv','pr','dep']],
+padrao:['Padrão','Bug incerto ou evolução de serviço. É a rota escolhida na dúvida.',['pre','cls','jira','cur','vq','pl','im','vi','pr','dep']],
+completo:['Completo','Comportamento de negócio, contrato, migração ou cutover. Artefatos em docs/ai/<JIRA>/.',['pre','cls','jira','prd','vq','ap','an','orq','lt','env','fin','pr','dep','vp']]
 };
-let route='padrao',fs='alvo';
-$('routes').innerHTML=Object.entries(R).map(([k,v])=>`<button type="button" id="r-${k}" data-r="${k}">${v[0]}</button>`).join('');
-function drawFlow(){
-  const r=R[route];
-  $('rdesc').textContent=r[1];
-  $('flow').innerHTML=r[2].map(id=>{const s=S[id];const who=fs==='alvo'?s[2]:s[1];const chg=fs==='alvo'&&s[4]?`<div class="chg">${s[4]}</div>`:'';return `<li><div class="s"><h3>${s[0]} ${tag(who)}</h3><p>${s[3]}</p>${chg}</div></li>`}).join('');
-  for(const b of document.querySelectorAll('#routes button'))b.setAttribute('aria-pressed',b.dataset.r===route);
-  $('fHoje').setAttribute('aria-pressed',fs==='hoje');$('fAlvo').setAttribute('aria-pressed',fs==='alvo');
+let rt='completo',sc='alvo';
+$('rt').innerHTML=Object.entries(R).map(([k,v])=>`<button type="button" data-r="${k}">${v[0]}</button>`).join('');
+function draw(){
+  const r=R[rt];$('rdesc').textContent=r[1];
+  $('flow').innerHTML=r[2].map(id=>{const s=S[id];const w=sc==='alvo'?s[2]:s[1];const c=sc==='alvo'&&s[4]?`<div class="chg">${s[4]}</div>`:'';return `<li><div class="s"><h3>${s[0]} ${tag(w)}</h3><p>${s[3]}</p>${c}</div></li>`}).join('');
+  for(const b of document.querySelectorAll('#rt button'))b.setAttribute('aria-pressed',b.dataset.r===rt);
+  $('fHoje').setAttribute('aria-pressed',sc==='hoje');$('fAlvo').setAttribute('aria-pressed',sc==='alvo');
 }
-$('routes').onclick=e=>{const b=e.target.closest('button');if(b){route=b.dataset.r;drawFlow()}};
-$('fHoje').onclick=()=>{fs='hoje';drawFlow()};$('fAlvo').onclick=()=>{fs='alvo';drawFlow()};
-drawCap();drawFlow();
+$('rt').onclick=e=>{const b=e.target.closest('button');if(b){rt=b.dataset.r;draw()}};
+$('fHoje').onclick=()=>{sc='hoje';draw()};$('fAlvo').onclick=()=>{sc='alvo';draw()};
+draw();
+
+$('ph').innerHTML=[
+['Agora','Corrigir o dever de casa do harness e promover o guard. Nenhuma demanda real até lá.'],
+['Agenda','Apresentar as propostas, ouvir o time do plugin BU e combinar quais entram e em que versão.'],
+['consig- v0','Empacotar o plugin com as 16 skills, o plano B de cada proposta e o audit do plugin BU como portão.'],
+['Por versão','A cada versão do plugin BU com uma proposta aceita, remover o adendo correspondente do consig-.'],
+['Rollout','Piloto com uma squad, depois a tribo; pacotes de stack quando a BU os publicar.']
+].map(p=>`<div><b>${p[0]}</b><span>${p[1]}</span></div>`).join('');
+
+rows('casaT',[
+['DoR × rota Padrão','O DoR exige spec aprovada, mas a rota Padrão admite plano curto sem spec. Alinhar.'],
+['Layout de execução','O agente fala em runs\\, o runner usa .run\\ no repositório; o layout SDD novo está declarado, mas o runner usa o legado.'],
+['Códigos divergentes','vault-port e orchestrate usam 2 para uso e configuração; agentes respondem em texto. Unificar antes de propor o contrato comum.'],
+['Guard do harness','Falha aberta (exit 0 no catch). Promover o candidato depois do portão final; até lá, nenhuma demanda real.'],
+['Vault','Listar por estado e propor ainda não existem; o adaptador de plugin é stub.'],
+['PowerShell','Os wrappers .cmd usam ExecutionPolicy Bypass; política da organização pode impedir. O archify direto foi bloqueado por Restricted.'],
+['Audit','13 avisos (termos vagos, uma skill longa, duplicações). Corrigir ou aceitar cada um antes de empacotar.'],
+['Gates sem script','G5 a G11 dependem de revisão. Converter o que for mecânico.']
+]);
+
+$('perg').innerHTML=[
+'O bu-start pode aceitar perfis de rota declarados pela tribo? Como ficaria a política de ticket, já que o contrato aceita ticket.noId mas grill e plano exigem Jira?',
+'A porta de conhecimento pode virar contrato público com adaptadores e proveniência, sem mudar o formato do plugin de conhecimento?',
+'O modo de várias fatias pode seguir entre ondas até o gate humano, com validação independente por fatia?',
+'Existe caminho para plugar gates de verificação da tribo e DoR/DoD por perfil?',
+'O time aceita mapear um resultado comum aos códigos 0–3 existentes?',
+'Faz sentido formalizar skills determinísticas e um check opt-in de AGENTS.md?',
+'A BU teria pacotes de stack opcionais, fora do núcleo do plugin BU?',
+'A cadência do bu-grill pode ser configurável?',
+'Qual a política de versão para tribos que estendem o plugin BU (faixa compatível, aviso de mudança em nomes de agentes)?'
+].map(q=>`<li style="margin-bottom:10px">${q}</li>`).join('');
+
+rows('glo',[
+['Harness','Tudo ao redor do modelo: agentes, skills, hooks, scripts e regras'],
+['Fatia','Pedaço de uma demanda, com dono, arquivos e testes próprios'],
+['Onda','Grupo de fatias que roda junto e é integrado antes da próxima'],
+['Goldfish','Revisor sem memória do que foi feito, que lê só o resultado'],
+['Validador de memória curta','Confere o plano e o código, nunca o relato do executor'],
+['Safety Gate','Checagem por script, sem IA, depois de cada onda'],
+['DoR e DoD','Critérios para começar e para dar como pronto'],
+['SDD','Desenvolvimento guiado por spec: spec, plano, execução, verificação'],
+['Vault','Base de conhecimento da tribo, com regras de negócio em notas'],
+['OKF','Formato das notas de conhecimento usado pelo Vault e pelo plugin BU'],
+['Porta e adaptador','Contrato estável de um lado, implementação trocável do outro'],
+['APF','Análise de pontos de função'],
+['DB','Família de repositórios com changelog por changeSet'],
+['Catálogo de plugins','Plataforma interna que distribui e versiona plugins']
+]);
 }
 </script>
 </body>
