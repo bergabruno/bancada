@@ -389,7 +389,7 @@ window.TRILHA=[
   ['Prompt injection indireta','ia-prompt-injection-indireta'],
   ['Multimodal: imagens e documentos','ia-multimodal'],
   ['Extração de documentos e OCR','ia-extracao-ocr'],
-  ['Agentes de código e revisão automática',''],
+  ['Agentes de código e revisão automática','ia-agentes-codigo'],
   ['Automação de navegador com agentes','ia-agentes-navegador'],
   ['Roteamento e cascata de modelos','ia-roteamento-cascata'],
   ['Destilação e modelos pequenos','ia-destilacao'],
