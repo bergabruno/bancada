@@ -386,7 +386,7 @@ window.TRILHA=[
   ['Avaliação de agentes','ia-avaliacao-agentes'],
   ['Observabilidade de LLM',''],
   ['Segurança de agentes: permissões e sandbox',''],
-  ['Prompt injection indireta',''],
+  ['Prompt injection indireta','ia-prompt-injection-indireta'],
   ['Multimodal: imagens e documentos',''],
   ['Extração de documentos e OCR',''],
   ['Agentes de código e revisão automática',''],
